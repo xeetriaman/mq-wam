@@ -87,12 +87,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .tabs { display: flex; gap: 4px; margin-bottom: 16px; }
 .tabs a { padding: 10px 18px; border-radius: 999px; color: var(--ink-2); font-weight: 600; text-decoration: none; }
 .tabs a[aria-current] { background: var(--ink); color: #fff; }
-.tabs a:focus-visible, .topic a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
-#learn { max-width: 860px; margin: 0 auto; color: var(--ink-2); }
+#learn { scroll-margin-top: 200px; max-width: 860px; margin: 0 auto; color: var(--ink-2); }
 #learn > h1 { font-size: 28px; color: var(--ink); margin-top: 8px; }
 #learn > h2 { font-size: 20px; color: var(--ink); margin: 32px 0 4px; }
 #learn > p { margin: 4px 0 0; max-width: 65ch; }
+#learn > .lfoot { margin-top: 32px; font-size: 13px; }
 .lhead { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
 .lhead h3 { font-size: 16px; color: var(--ink); }
 .lcount { font-size: 13px; }
@@ -103,9 +104,46 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .topic input { width: 22px; height: 22px; margin: 0; accent-color: var(--hd); cursor: pointer; }
 .topic label { font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer; }
 .topic label small { font-weight: 500; font-size: 13px; color: var(--ink-2); }
-.topic div { grid-column: 2; max-width: 65ch; }
-.topic div b { color: var(--ink); }
-.topic a { color: var(--accent); font-weight: 600; display: inline-block; padding: 6px 0; }
+.topic > div { grid-column: 2; min-width: 0; }
+.topic p, .chat p { margin: 0; max-width: 65ch; }
+.lesson summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; cursor: pointer; }
+.lesson[open] summary { margin-bottom: 4px; }
+.lesson h4 { font-size: 14px; color: var(--ink); margin: 16px 0 2px; }
+.lesson .check summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+#learn code, .chat code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: var(--soft); color: var(--ink); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.chat pre { margin: 6px 0; padding: 10px 12px; border-radius: 10px; background: var(--soft); overflow-x: auto; }
+.chat pre code { padding: 0; background: none; overflow-wrap: normal; }
+.ask { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.ask.quiet { background: var(--accent-soft); color: #2f4bd8; margin-top: 16px; }
+.ask:disabled { opacity: .6; cursor: default; }
+.next { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-top: 20px; padding: 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.next > div:first-child { flex: 1 1 260px; }
+.next h2 { font-size: 18px; color: var(--ink); }
+.next p { margin: 2px 0 0; }
+.next .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.next .ask.quiet { margin-top: 0; }
+.lesson summary:focus-visible, .ask:focus-visible, .teacher button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Teacher chat */
+.teacher { width: min(640px, calc(100vw - 32px)); height: min(720px, calc(100dvh - 48px)); max-height: none; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(20, 24, 38, .18); }
+.teacher::backdrop { background: rgba(20, 24, 38, .4); }
+.teacher[open] { display: flex; flex-direction: column; }
+.teacher header { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.teacher header h2 { font-size: 18px; }
+.teacher header p { margin: 0; font-size: 13px; color: var(--ink-2); }
+.teacher header button { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--ink-2); font: inherit; font-weight: 600; cursor: pointer; }
+.chat { flex: 1; min-height: 0; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
+.chat > div { display: grid; gap: 8px; max-width: 92%; overflow-wrap: anywhere; }
+.chat > div > * { min-width: 0; }
+.chat .me { align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); white-space: pre-wrap; }
+.chat ul { margin: 0; padding-left: 20px; }
+.chat .bad { color: var(--f); }
+.teacher .chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin: 0; padding: 4px 18px 10px; }
+.teacher .chips button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.teacher form { display: flex; gap: 8px; align-items: flex-end; padding: 0 18px; }
+.teacher textarea { flex: 1; min-width: 0; font: inherit; font-size: 16px; min-height: 48px; max-height: 140px; padding: 11px 14px; resize: none; field-sizing: content; color: var(--ink); caret-color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.teacher .note { margin: 0; padding: 8px 18px 14px; font-size: 12px; color: var(--ink-2); }
+@media (max-width: 600px) { .teacher { width: 100vw; max-width: none; height: 100dvh; margin: 0; border: 0; border-radius: 0; } }
 .ready { display: flex; gap: 10px; align-items: center; padding: 12px 14px; margin: 4px 0 8px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); font-size: 13.5px; }
 .ready svg { color: var(--accent); }
 
@@ -442,6 +480,20 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
     </form>
   </dialog>
 
+  <dialog class="teacher" id="teacher" aria-labelledby="teacherTitle">
+    <header>
+      <div><h2 id="teacherTitle">AI teacher</h2><p id="teacherTopic"></p></div>
+      <button type="button" id="teacherClose">Close</button>
+    </header>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="askForm">
+      <textarea id="question" rows="1" maxlength="4000" aria-label="Your question" placeholder="Ask anything about this topic"></textarea>
+      <button type="submit" class="ask" id="askGo">Ask</button>
+    </form>
+    <p class="note">Uses Google Gemini, which can be wrong. Google may read and use what you type, so leave out private details. Check the AI rules before you use it for assessed work.</p>
+  </dialog>
+
   <main id="learn" hidden></main>
 
   <div class="layout" id="marks">
@@ -713,7 +765,7 @@ function freshState() {
 function learnKeys() {
   var keys = [];
   Object.keys(LEARN).forEach(function (k) { LEARN[k].forEach(function (x, i) { keys.push(k + ":" + i); }); });
-  LIFE.forEach(function (g) { g.topics.forEach(function (x, i) { keys.push(g.id + ":" + i); }); });
+  PREP.concat(LIFE).forEach(function (g) { g.topics.forEach(function (x, i) { keys.push(g.id + ":" + i); }); });
   return keys;
 }
 // Accept a stored state, keeping only fields that match the current course data.
@@ -882,6 +934,7 @@ function openAccount(user) {
 }
 function closeAccount() {
   store.uid = null;
+  chats = {};
   clearTimeout(store.timer);
   $("account").textContent = "Log in";
   $("account").title = "";
@@ -1561,20 +1614,160 @@ function renderRight() {
 
 // ===== Learn page =====
 var openLearn = null;
+function learnUnits(s) { return unitsIn(s.id).filter(function (u) { return LEARN[u.id] && !unitDone(u); }); }
 function buildLearn() {
   var page = document.getElementById("learn");
   page.innerHTML = "";
   page.appendChild(txt("h1", null, "Learn ahead"));
-  page.appendChild(txt("p", null, "Pick one subject, learn a topic before class and tick it off. Each topic has a small task that builds a job skill. Topics follow the 2026 unit guides, so check yours when it comes out."));
+  page.appendChild(txt("p", null, "Short lessons for every subject, all here. Read one, answer the check question, then tick it off. If something doesn't click, ask the AI teacher."));
+  page.appendChild(buildNext());
   SESSIONS.forEach(function (s) {
-    var units = unitsIn(s.id).filter(function (u) { return LEARN[u.id] && !unitDone(u); });
+    var units = learnUnits(s);
     if (!units.length) return;
     page.appendChild(txt("h2", null, s.name));
     units.forEach(function (u) { page.appendChild(buildSubject(u.id, u.name, UNIT_ICON[u.id], LEARN[u.id], u.tasks, s)); });
   });
+  page.appendChild(txt("h2", null, "Presentations, assignments and exams"));
+  page.appendChild(txt("p", null, "How to earn the marks once you know the content."));
+  PREP.forEach(function (g) { page.appendChild(buildSubject(g.id, g.name, g.icon, g.topics, [], null)); });
   page.appendChild(txt("h2", null, "Life skills"));
   page.appendChild(txt("p", null, "Useful at work and every day, whatever you study."));
   LIFE.forEach(function (g) { page.appendChild(buildSubject(g.id, g.name, g.icon, g.topics, [], null)); });
+  page.appendChild(txt("p", "lfoot", "Topics follow Macquarie's 2026 unit guides, so check yours when it comes out. The lessons are study notes, not official Macquarie material."));
+}
+// The next lesson to read, and the weekly pace that finishes a session's lessons before it starts.
+function buildNext() {
+  var box = el("div", "next"), info = el("div"), btns = el("div", "btns"), next = null, left = 0, session = null;
+  SESSIONS.some(function (s) {
+    learnUnits(s).forEach(function (u) {
+      LEARN[u.id].forEach(function (x, i) {
+        if (state.learned[u.id + ":" + i]) return;
+        left++;
+        // Lowest week first, so subjects move forward together.
+        if (!next || x.week < next.x.week) next = { u: u, i: i, x: x };
+      });
+    });
+    session = s;
+    return next;
+  });
+  if (next) {
+    var weeks = Math.floor((new Date(session.start + "T00:00:00") - today()) / 6048e5);
+    info.appendChild(txt("h2", null, "Next: " + next.x.title));
+    info.appendChild(txt("p", null, next.u.name + ". " + left + " lessons left for " + session.name + (weeks > 0 ? ", about " + Math.ceil(left / weeks) + " a week to finish before it starts." : ".")));
+    var go = txt("button", "ask", "Start lesson");
+    go.type = "button";
+    go.addEventListener("click", function () { openLesson(next.u.id, next.i); });
+    btns.appendChild(go);
+  } else {
+    info.appendChild(txt("h2", null, "Every subject lesson is done"));
+    info.appendChild(txt("p", null, "Keep it fresh: ask the teacher to quiz you."));
+  }
+  var ask = txt("button", "ask quiet", "Ask the teacher");
+  ask.type = "button";
+  ask.addEventListener("click", function () { openTeacher("", "", null); });
+  btns.appendChild(ask);
+  box.appendChild(info);
+  box.appendChild(btns);
+  return box;
+}
+function openLesson(id, i) {
+  var row = document.getElementById("l-" + id + "-" + i).closest(".topic");
+  row.closest("details").open = true;
+  row.querySelector(".lesson").open = true;
+  // Wait for the card's own open handler before scrolling to the lesson.
+  setTimeout(function () { row.scrollIntoView({ block: "start" }); row.querySelector(".lesson summary").focus({ preventScroll: true }); }, 60);
+}
+// Escapes text, then allows code, bold and simple lists. Used for lessons and teacher replies.
+function rich(text) {
+  var kept = [];
+  function keep(html) { kept.push(html); return "\u0001" + (kept.length - 1) + "\u0001"; }
+  var safe = text.replace(/\u0001/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/```[^\n`]*\n([\s\S]*?)```/g, function (m, c) { return "\n\n" + keep("<pre><code>" + c.replace(/\n$/, "") + "</code></pre>") + "\n\n"; })
+    .replace(/`([^`\n]+)`/g, function (m, c) { return keep("<code>" + c + "</code>"); })
+    .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+  var html = "", list = false;
+  safe.split(/\n+/).forEach(function (line) {
+    if (!line.trim()) return;
+    var item = line.match(/^\s*[-*•]\s+(.*)/);
+    if (!!item !== list) { html += list ? "</ul>" : "<ul>"; list = !list; }
+    html += item ? "<li>" + item[1] + "</li>" : /^\s*\u0001\d+\u0001\s*$/.test(line) && /^<pre/.test(kept[line.match(/\d+/)[0]]) ? line : "<p>" + line + "</p>";
+  });
+  return (html + (list ? "</ul>" : "")).replace(/\u0001(\d+)\u0001/g, function (m, n) { return kept[n]; });
+}
+function buildLesson(id, name, x) {
+  var d = el("details", "lesson");
+  d.appendChild(txt("summary", null, "Read the lesson"));
+  d.insertAdjacentHTML("beforeend", rich(x.explain) + "<h4>Example</h4>" + rich(x.example) + "<h4>Watch out</h4>" + rich(x.mistake) +
+    "<h4>Check yourself</h4>" + rich(x.ask) + '<details class="check"><summary>Show the answer</summary>' + rich(x.answer) + "</details><h4>Try it</h4>" + rich(x.task));
+  var ask = txt("button", "ask quiet", "Ask the teacher");
+  ask.type = "button";
+  ask.addEventListener("click", function () { openTeacher(id, name, x); });
+  d.appendChild(ask);
+  return d;
+}
+
+// ===== Teacher =====
+var chats = {}, chat = null;   // kept only while the page is open
+var LESSON_CHIPS = ["Explain it more simply", "Give me another example", "Quiz me", "Give me an exam-style question"];
+var TALK_CHIPS = ["Rehearse my talk with me", "Ask me tough questions", "Help me improve my opening", "Help me plan my slides"];
+function openTeacher(id, name, x) {
+  if (!sb) return toast("The teacher couldn't load. Check your connection and reload.");
+  if (!store.uid) {
+    setLoginMode(false);
+    $("loginHint").textContent = "Log in or create a free account to use the AI teacher. Every lesson works without one.";
+    return $("login").showModal();
+  }
+  var k = id + ":" + (x ? x.title : "");
+  chat = chats[k] = chats[k] || {
+    subject: name, topic: x ? x.title : "", messages: [], busy: false,
+    lesson: x ? [x.know, x.explain, "Example: " + x.example, "Common mistake: " + x.mistake, "Check question: " + x.ask, "Answer: " + x.answer].join("\n") : ""
+  };
+  $("teacherTopic").textContent = x ? name + ": " + x.title : "Any subject, assignment or skill";
+  $("chips").innerHTML = "";
+  (id === "present" || id === "talks" ? TALK_CHIPS : x ? LESSON_CHIPS : ["Help me plan this week's study", "Rehearse my talk with me", "Practise a job interview with me"]).forEach(function (c) {
+    var b = txt("button", null, c);
+    b.type = "button";
+    b.addEventListener("click", function () { askTeacher(c); });
+    $("chips").appendChild(b);
+  });
+  drawChat();
+  $("teacher").showModal();
+}
+function drawChat(error) {
+  var box = $("chat");
+  box.innerHTML = "";
+  if (!chat.messages.length) box.appendChild(el("div", null, rich(chat.topic ? "What part isn't clear yet? Ask your own question or pick one below." : "What would you like to learn? Ask in your own words.")));
+  chat.messages.forEach(function (m) { box.appendChild(m.role === "me" ? txt("div", "me", m.text) : el("div", null, rich(m.text))); });
+  if (chat.busy) box.appendChild(txt("div", null, "Thinking…"));
+  if (error) box.appendChild(txt("div", "bad", error));
+  $("askGo").disabled = chat.busy;
+  $("chips").querySelectorAll("button").forEach(function (b) { b.disabled = chat.busy; });
+  // Show a new answer from its first line, and anything else from the bottom.
+  var end = box.lastElementChild, answered = chat.messages.length && !chat.busy && !error;
+  if (answered) box.scrollTop = end.offsetTop - box.offsetTop - 18; else box.scrollTop = box.scrollHeight;
+}
+function askTeacher(text) {
+  var c = chat;
+  if (c.busy || !text.trim()) return;
+  c.messages.push({ role: "me", text: text.trim() });
+  c.busy = true;
+  drawChat();
+  sb.functions.invoke("wam-teacher", { body: { subject: c.subject, topic: c.topic, lesson: c.lesson, messages: c.messages.slice(-11) } }).then(function (r) {
+    if (!r.error) return r.data.reply;
+    // The server explains limits and outages in its reply body.
+    return Promise.resolve(r.error.context && r.error.context.json ? r.error.context.json() : {}).catch(function () { return {}; })
+      .then(function (body) { throw new Error(body.error || "Couldn't reach the teacher. Check your connection and try again."); });
+  }).then(function (reply) {
+    c.busy = false;
+    c.messages.push({ role: "teacher", text: reply });
+    if (c === chat) drawChat();
+  }).catch(function (err) {
+    c.busy = false;
+    c.messages.pop();   // put the question back so it can be sent again
+    if (c !== chat) return;
+    if (!$("question").value) $("question").value = text;
+    drawChat(err.message);
+  });
 }
 function buildSubject(id, name, ic, topics, tasks, s) {
   var card = el("details", "session"), sum = el("summary"), head = el("div", "lhead"), title = el("div"), count = el("div", "lcount"), bar = el("div", "lbar", "<i></i>");
@@ -1610,24 +1803,19 @@ function buildSubject(id, name, ic, topics, tasks, s) {
     }
   }
   topics.forEach(function (x, i) {
-    addTasks(x[0]);
+    addTasks(x.week);
     var k = id + ":" + i, li = el("li", "topic"), box = el("input"), lab = el("label"), more = el("div");
     box.type = "checkbox"; box.id = "l-" + id + "-" + i; box.checked = !!state.learned[k];
     box.addEventListener("change", function () {
       if (box.checked) state.learned[k] = true; else delete state.learned[k];
       recount(); save();
+      document.querySelector("#learn .next").replaceWith(buildNext());
     });
     lab.htmlFor = box.id;
-    lab.textContent = x[1];
-    if (x[0]) lab.appendChild(txt("small", null, " · Week " + x[0]));
-    more.appendChild(txt("div", null, x[2]));
-    var job = el("div");
-    job.appendChild(txt("b", null, "Try it: "));
-    job.appendChild(document.createTextNode(x[3]));
-    more.appendChild(job);
-    var a = txt("a", null, x[4]);
-    a.href = x[5]; a.target = "_blank"; a.rel = "noopener";
-    more.appendChild(a);
+    lab.textContent = x.title;
+    if (x.week) lab.appendChild(txt("small", null, " · Week " + x.week));
+    more.appendChild(txt("p", null, x.know));
+    more.appendChild(buildLesson(id, name, x));
     li.appendChild(box); li.appendChild(lab); li.appendChild(more);
     list.appendChild(li);
   });
@@ -1694,6 +1882,17 @@ document.getElementById("copy").addEventListener("click", function () {
   try {
     navigator.clipboard.writeText(lines.join("\n")).then(function () { toast("Summary copied."); }, function () { toast("Copying is blocked here."); });
   } catch (e) { toast("Copying is blocked here."); }
+});
+$("teacherClose").addEventListener("click", function () { $("teacher").close(); });
+$("askForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (chat.busy) return;
+  var q = $("question").value;
+  $("question").value = "";
+  askTeacher(q);
+});
+$("question").addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("askForm").requestSubmit(); }
 });
 window.addEventListener("hashchange", function () { showPage(); window.scrollTo(0, 0); });
 connectAccount();
