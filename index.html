@@ -65,6 +65,21 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .brand b { font-family: var(--font-display); font-size: 16px; font-weight: 600; display: block; line-height: 1.1; }
 .brand span { font-size: 12px; color: var(--muted); }
 .save { white-space: nowrap; max-width: 52vw; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.topbar .save { margin-left: auto; }
+.brand b { white-space: nowrap; }
+.acct { flex: none; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; }
+.login { width: min(380px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; color: var(--ink); background: var(--surface); box-shadow: 0 24px 60px rgba(20, 24, 38, .18); }
+.login::backdrop { background: rgba(20, 24, 38, .4); }
+.login form { display: flex; flex-direction: column; }
+.login h2 { font-size: 22px; }
+.login p { margin: 4px 0 8px; font-size: 13px; color: var(--ink-2); }
+.login label { font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+.login input { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; color: var(--ink); caret-color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.login .err { color: var(--f); min-height: 20px; margin: 8px 0; }
+.login .go { min-height: 44px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; }
+.login .go:disabled { opacity: .6; cursor: default; }
+.login .alt { min-height: 44px; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600; }
+.login .alt:last-child { color: var(--ink-2); }
 .save span { overflow: hidden; text-overflow: ellipsis; }
 .save svg { width: 14px; height: 14px; color: var(--hd); }
 
@@ -351,6 +366,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   .ring { display: none; }
   .score .big b { font-size: 56px; }
   .kpi { padding: 10px; }
+  .brand div span { display: none; }
+  .save { border: 0; padding: 0; background: none; }
+  .save svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -363,12 +381,28 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
       <span class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="LG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b74ff"/><stop offset="1" stop-color="#12a17a"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#LG)"/><path d="M12 33l8-9 7 5 9-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="33" r="3" fill="#fff"/><circle cx="20" cy="24" r="3" fill="#fff"/><circle cx="27" cy="29" r="3" fill="#fff"/><circle cx="36" cy="16" r="3.6" fill="#fff"/></svg></span>
       <div><b>WAM Planner</b><span>Master of Data Science · Macquarie</span></div>
     </div>
-    <span class="save" id="saveStatus"><svg class="ic" data-ic="cloud"></svg><span>Saving on this device</span></span>
+    <span class="save" id="saveStatus"><svg class="ic" data-ic="cloud"></svg><span>Saved here only</span></span>
+    <button type="button" class="acct" id="account">Log in</button>
   </header>
+
+  <dialog class="login" id="login" aria-labelledby="loginTitle">
+    <form id="loginForm">
+      <h2 id="loginTitle">Log in</h2>
+      <p id="loginHint"></p>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p class="err" id="loginError" role="alert"></p>
+      <button type="submit" class="go" id="loginGo">Log in</button>
+      <button type="button" class="alt" id="loginMode">New here? Create an account</button>
+      <button type="button" class="alt" id="loginClose">Cancel</button>
+    </form>
+  </dialog>
 
   <div class="layout">
   <aside class="rail left" aria-label="Course overview">
-    <div class="rcard crest"><div class="cmark"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="LG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b74ff"/><stop offset="1" stop-color="#12a17a"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#LG2)"/><path d="M12 33l8-9 7 5 9-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="33" r="3" fill="#fff"/><circle cx="20" cy="24" r="3" fill="#fff"/><circle cx="27" cy="29" r="3" fill="#fff"/><circle cx="36" cy="16" r="3.6" fill="#fff"/></svg></div><b>Master of Data Science</b><span>Aman Chhetri · 2026 to 2028</span><div class="cline"><i></i><i></i><i></i><i></i></div></div>
+    <div class="rcard crest"><div class="cmark"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="LG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b74ff"/><stop offset="1" stop-color="#12a17a"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#LG2)"/><path d="M12 33l8-9 7 5 9-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="33" r="3" fill="#fff"/><circle cx="20" cy="24" r="3" fill="#fff"/><circle cx="27" cy="29" r="3" fill="#fff"/><circle cx="36" cy="16" r="3.6" fill="#fff"/></svg></div><b>Master of Data Science</b><span>160 credit points · 4 sessions</span><div class="cline"><i></i><i></i><i></i><i></i></div></div>
     <div class="rcard"><h3><svg class="ic" data-ic="calendar"></svg>Sessions</h3><div class="navlist" id="railNav"></div></div>
     <div class="rcard"><h3><svg class="ic" data-ic="medal"></svg>Grade bands</h3>
       <div class="legend">
@@ -378,7 +412,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
         <span class="pill g-P">P</span><span>50 to 64 · Pass</span>
         <span class="pill g-F">F</span><span>Below 50 · Fail</span>
       </div></div>
-    <div class="rcard"><p class="motto">One assessment at a time. Every real mark you log makes the plan sharper.</p><small>Funded PhD goal · start 2031</small></div>
+    <div class="rcard"><p class="motto">One assessment at a time. Every real mark you log makes the plan sharper.</p></div>
   </aside>
   <main>
   <section class="hero" aria-live="polite">
@@ -464,6 +498,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script>
 // ===== Icons =====
 var ICONS = {
@@ -530,25 +565,25 @@ var SESSIONS = [
 ];
 var UNITS = [
   // ---- Session 2, 2026 (now) ----
-  { id: "COMP6350", name: "Database Systems", cp: 10, zone: "Foundation", home: "S2-2026", offered: ["S2"], final: 61,
+  { id: "COMP6350", name: "Database Systems", cp: 10, zone: "Foundation", home: "S2-2026", offered: ["S2"],
     tasks: [
       { about: "Design and build a database for a given domain, then use SQL to work with its data.", hrs: 30, ai: "Open", name: "Database modelling, design and implementation", w: 30, t: "data", when: "11 Sep 2026" },
       { about: "Improve an existing database's design and implementation, working individually and in a group.", hrs: 30, ai: "Open", name: "Database enhancement project", w: 40, t: "project", when: "23 Oct 2026", tags: ["Group"] },
       { about: "Formal exam on database concepts, design and SQL programming.", hrs: 20, ai: "Observed", name: "Final exam", w: 30, t: "exam", when: "Exam period" }] },
-  { id: "STAT6190", name: "Statistical Methods for Data Science", cp: 10, zone: "Foundation", home: "S2-2026", offered: ["S1", "S2"], final: 80,
+  { id: "STAT6190", name: "Statistical Methods for Data Science", cp: 10, zone: "Foundation", home: "S2-2026", offered: ["S1", "S2"],
     tasks: [
       { about: "Closed-book, paper-based class test in week 6 (2 hours), with one double-sided page of notes.", hrs: 15, ai: "Observed", name: "Problem set", w: 50, t: "sigma", when: "2 Sep 2026", tags: ["Observed"] },
       { about: "Act as a statistical consultant: analyse a client dataset and write a reproducible PDF report in a 4-hour, open-book class in week 13.", hrs: 20, ai: "Observed", name: "Data analysis in a professional setting", w: 50, t: "report", when: "Week 13 in class", tags: ["Observed"] }] },
   { id: "COMP6010", name: "Foundations of Computer Programming", cp: 10, zone: "Foundation", home: "S2-2026", offered: ["S1", "S2"],
     tasks: [
-      { about: "Invigilated coding test on the first half of the session. A second attempt is capped at 84%.", hrs: 25, ai: "Observed", name: "Skills lab", w: 35, t: "code", when: "Week 8 + break", got: 25 },
-      { about: "An individual programming assignment applying the session's content to a real-life problem.", hrs: 20, ai: "Open", name: "Major assignment", w: 25, t: "code", when: "1 Nov 2026", got: 25 },
-      { about: "Invigilated quiz covering the whole session. A second attempt in the exam period is capped at 84%.", hrs: 40, ai: "Observed", name: "Module quiz", w: 40, t: "exam", when: "Week 13 / exam period", plan: 30 }] },
+      { about: "Invigilated coding test on the first half of the session. A second attempt is capped at 84%.", hrs: 25, ai: "Observed", name: "Skills lab", w: 35, t: "code", when: "Week 8 + break" },
+      { about: "An individual programming assignment applying the session's content to a real-life problem.", hrs: 20, ai: "Open", name: "Major assignment", w: 25, t: "code", when: "1 Nov 2026" },
+      { about: "Invigilated quiz covering the whole session. A second attempt in the exam period is capped at 84%.", hrs: 40, ai: "Observed", name: "Module quiz", w: 40, t: "exam", when: "Week 13 / exam period" }] },
   { id: "COMP6200", name: "Data Science", cp: 10, zone: "Foundation", home: "S2-2026", offered: ["S1", "S2"],
     tasks: [
-      { about: "Write Python code that applies machine learning models to datasets, then report what you found.", hrs: 20, ai: "Open", name: "Machine learning project", w: 25, t: "project", when: "4 Sep 2026", got: 23 },
-      { about: "Process data in Python, apply statistical and data science techniques to real or simulated data, and present the results.", hrs: 20, ai: "Open", name: "Python project", w: 25, t: "code", when: "23 Oct 2026", got: 25 },
-      { about: "Supervised exam on the data analysis and machine learning methods from the session.", hrs: 30, ai: "Observed", name: "Final exam", w: 50, t: "exam", when: "Exam period", plan: 37 }] },
+      { about: "Write Python code that applies machine learning models to datasets, then report what you found.", hrs: 20, ai: "Open", name: "Machine learning project", w: 25, t: "project", when: "4 Sep 2026" },
+      { about: "Process data in Python, apply statistical and data science techniques to real or simulated data, and present the results.", hrs: 20, ai: "Open", name: "Python project", w: 25, t: "code", when: "23 Oct 2026" },
+      { about: "Supervised exam on the data analysis and machine learning methods from the session.", hrs: 30, ai: "Observed", name: "Final exam", w: 50, t: "exam", when: "Exam period" }] },
 
   // ---- Foundation units still to take ----
   { id: "COMP6210", name: "Big Data", cp: 10, zone: "Foundation", home: "S1-2027", offered: ["S1", "S2"], pre: "COMP6200",
@@ -620,11 +655,11 @@ function freshState() {
   var s = { v: 3, target: 85, place: {}, marks: {}, finals: {} };
   UNITS.forEach(function (u) {
     s.place[u.id] = u.home;
-    s.finals[u.id] = u.final != null ? u.final : null;
+    s.finals[u.id] = null;
     u.tasks.forEach(function (t, i) {
       s.marks[key(u, i)] = {
-        got: t.got != null ? t.got : null,
-        plan: t.plan != null ? t.plan : half(t.w * DEFAULT_PCT / 100)
+        got: null,
+        plan: half(t.w * DEFAULT_PCT / 100)
       };
     });
   });
@@ -687,77 +722,157 @@ function aimFor(u, goal) {
   });
 }
 
-// ===== Saving: your account when available, this device otherwise =====
-var store = { db: null, ref: null, timer: null, writing: false, again: false };
+// ===== Saving: this device always, your account when logged in =====
+var META_KEY = "mq-wam-sync";   // { uid: whose plan is on this device, dirty: has edits the account lacks }
+// The publishable key is meant to be public; row level security limits each person to their own row.
+var sb = window.supabase ? window.supabase.createClient("https://oiwydlhmbmbzfrzasoja.supabase.co", "sb_publishable_4ioHBRAQZaeHbR4dYknu_w_3nQZds15") : null;
+var store = { uid: null, timer: null, writing: null };
+function readJSON(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+var meta = readJSON(META_KEY) || { uid: null, dirty: false };
+function setMeta(uid, dirty) { meta = { uid: uid, dirty: dirty }; writeJSON(META_KEY, meta); }
 function setStatus(text) { document.querySelector("#saveStatus span").textContent = text; }
-function saveLocal() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
-function loadLocal() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; } }
+function saveLocal() { writeJSON(STORE_KEY, state); }
+function loadLocal() { return readJSON(STORE_KEY); }
 function save() {
   saveLocal();
-  if (!store.ref) return;
+  if (meta.uid) setMeta(meta.uid, true);
+  if (!store.uid) return;
   setStatus("Saving…");
   clearTimeout(store.timer);
-  store.timer = setTimeout(function () { store.timer = null; flush(); }, 700);
+  store.timer = setTimeout(sync, 700);
 }
-function busy() { return store.timer || store.writing || store.again; }
-function applyRemote(data) {
+function replaceState(data) {
   var incoming = mergeState(data);
   if (JSON.stringify(incoming) === JSON.stringify(state)) return;
-  var placeChanged = JSON.stringify(incoming.place) !== JSON.stringify(state.place);
   state = incoming;
   saveLocal();
-  if (placeChanged) rebuild(); else update();
+  rebuild();
 }
-function flush() {
-  if (store.writing) { store.again = true; return; }
-  store.writing = true;
-  var body = JSON.parse(JSON.stringify(state));
-  store.ref.set(body).then(function () {
-    setStatus("Saved to your account");
-  }, function (e) {
-    setStatus(e && e.code === "quota_exceeded" ? "Account storage is full; saved on this device" : "Couldn't reach your account; saved on this device");
-  }).then(function () {
-    store.writing = false;
-    if (store.again) { store.again = false; flush(); }
+// First login on this device: the account wins, and marks typed here fill its gaps.
+function fillGaps(mine, account) {
+  var out = JSON.parse(JSON.stringify(mine));
+  if (typeof account.target === "number") out.target = account.target;
+  Object.assign(out.place, account.place);
+  Object.keys(account.finals || {}).forEach(function (k) { if (account.finals[k] != null) out.finals[k] = account.finals[k]; });
+  Object.keys(account.marks || {}).forEach(function (k) {
+    var a = account.marks[k], m = out.marks[k];
+    if (!m) return;
+    if (a.got != null) m.got = a.got;
+    if (a.plan != null) m.plan = a.plan;
+  });
+  return out;
+}
+function push() {
+  var uid = store.uid, sent = JSON.stringify(state);
+  return sb.from("wam_app_state").upsert({ user_id: uid, data: state, updated_at: new Date().toISOString() }).then(function (r) {
+    if (r.error) throw r.error;
+    if (store.uid !== uid) return;
+    if (JSON.stringify(state) === sent) setMeta(uid, false); else return push();
   });
 }
-function connectAccount() {
-  if (!window.claude || typeof window.claude.use !== "function") return;
-  Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
-    var db = r[0], user = r[1];
-    if (!db || !user) return null;
-    return user.id().then(function (uid) {
-      if (!uid) return null;
-      store.db = db;
-      return db.doc("data/users/" + uid + "/planner");
-    });
-  }).then(function (ref) {
-    if (!ref) return;
-    setStatus("Loading your saved plan…");
-    var timer = setTimeout(function () { setStatus("Account not reachable yet; saving on this device"); }, 10000);
-    return ref.get().then(function (snap) {
-      clearTimeout(timer);
-      store.ref = ref;
-      if (snap.exists) {
-        applyRemote(snap.data());
-        setStatus("Saved to your account");
-      } else {
-        flush();
-      }
-      // Keep this view in step with edits made on your other devices.
-      ref.onSnapshot(function (live) {
-        if (!live.exists || live.metadata.hasPendingWrites || busy()) return;
-        applyRemote(live.data());
-        setStatus("Saved to your account · synced");
-      }, function () {});
-    }, function () {
-      clearTimeout(timer);
-      setStatus("Couldn't reach your account; saving on this device");
-    });
-  }).catch(function () {});
+function pull() {
+  var uid = store.uid;
+  return sb.from("wam_app_state").select("data").eq("user_id", uid).maybeSingle().then(function (r) {
+    if (r.error) throw r.error;
+    if (store.uid !== uid) return;
+    var account = r.data && r.data.data;
+    if (meta.uid !== uid) {
+      if (meta.uid) replaceState(account);              // someone else's plan was here
+      else if (account) replaceState(fillGaps(state, account));
+      setMeta(uid, true);
+      saveLocal();
+    }
+    if (meta.dirty || !account) return push();
+    replaceState(account);
+  });
+}
+// shortcut: last edit wins for the whole plan, move to per-mark saves if two devices are ever edited at once
+function sync() {
+  clearTimeout(store.timer); store.timer = null;
+  if (!store.uid) return Promise.resolve();
+  if (store.writing) return store.writing.then(function () { return meta.dirty ? sync() : null; });
+  var ok = true;
+  store.writing = (meta.uid === store.uid && meta.dirty ? push() : pull()).catch(function () { ok = false; }).then(function () {
+    store.writing = null;
+    if (store.uid) setStatus(ok ? "Synced" : "Not synced yet");
+    return ok;
+  });
+  return store.writing;
 }
 
-
+// ===== Login =====
+var LOGIN_ERRORS = {
+  invalid_credentials: "That email and password don't match. Check both and try again.",
+  user_already_exists: "That email already has an account. Log in instead.",
+  weak_password: "Choose a longer password, at least 8 characters.",
+  over_request_rate_limit: "Too many tries. Wait a minute, then try again."
+};
+var signingUp = false;
+function $(id) { return document.getElementById(id); }
+function setLoginMode(create) {
+  signingUp = create;
+  $("loginTitle").textContent = $("loginGo").textContent = create ? "Create account" : "Log in";
+  $("loginHint").textContent = create ? "Your marks stay private to you and sync to every device you log in on."
+    : "See your marks and plan on any device. Logins from Aman's other apps work here too.";
+  $("loginMode").textContent = create ? "Have an account? Log in" : "New here? Create an account";
+  $("password").autocomplete = create ? "new-password" : "current-password";
+  $("password").minLength = create ? 8 : 0;
+  $("loginError").textContent = "";
+}
+function openAccount(user) {
+  store.uid = user.id;
+  $("account").textContent = "Log out";
+  $("account").title = user.email;
+  setStatus("Syncing…");
+  return sync();
+}
+function closeAccount() {
+  store.uid = null;
+  clearTimeout(store.timer);
+  $("account").textContent = "Log in";
+  $("account").title = "";
+  if (!meta.dirty) {   // unsynced edits stay until the same person logs in again
+    setMeta(null, false);
+    replaceState(null);
+  }
+  setStatus("Saved here only");
+}
+function connectAccount() {
+  setLoginMode(false);
+  $("account").addEventListener("click", function () {
+    if (!sb) return toast("Login couldn't load. Check your connection and reload.");
+    if (!store.uid) { setLoginMode(false); return $("login").showModal(); }
+    (meta.dirty ? sync() : Promise.resolve()).then(function () {
+      if (meta.dirty) return toast("Your last change isn't synced yet. Check your connection, then log out.");
+      return sb.auth.signOut({ scope: "local" });
+    });
+  });
+  $("loginClose").addEventListener("click", function () { $("login").close(); });
+  $("loginMode").addEventListener("click", function () { setLoginMode(!signingUp); });
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var who = { email: $("email").value.trim(), password: $("password").value };
+    $("loginGo").disabled = true;
+    $("loginError").textContent = "";
+    var logIn = function () { return sb.auth.signInWithPassword(who); };
+    (signingUp ? sb.auth.signUp(who).then(function (r) { return r.error || r.data.session ? r : logIn(); }) : logIn()).then(function (r) {
+      if (r.error) throw r.error;
+      $("login").close();
+      $("loginForm").reset();
+      return openAccount(r.data.user);
+    }).catch(function (err) {
+      var code = signingUp && err.code === "invalid_credentials" ? "user_already_exists" : err.code;
+      $("loginError").textContent = LOGIN_ERRORS[code] || "Couldn't reach the login server. Check your connection and try again.";
+    }).then(function () { $("loginGo").disabled = false; });
+  });
+  if (!sb) return;
+  sb.auth.onAuthStateChange(function (event) { if (event === "SIGNED_OUT" && store.uid) closeAccount(); });
+  sb.auth.getSession().then(function (r) { if (r.data.session) openAccount(r.data.session.user); });
+  // Leaving sends pending edits; coming back picks up edits from other devices.
+  document.addEventListener("visibilitychange", function () { if (!document.hidden || meta.dirty) sync(); });
+  window.addEventListener("online", sync);
+}
 
 // ===== Calendar, hardness =====
 var EXACT = { "11 Sep 2026": "2026-09-11", "23 Oct 2026": "2026-10-23", "2 Sep 2026": "2026-09-02", "1 Nov 2026": "2026-11-01", "4 Sep 2026": "2026-09-04" };

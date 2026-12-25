@@ -2,6 +2,8 @@
 
 A single-page planner for Macquarie University's Master of Data Science: enter unit marks, see the current WAM, and plan the marks needed for a target. Installable as an app (PWA). No build step.
 
+Marks save in the browser. Log in and they sync to every device through Supabase (project `personal-apps`, table `wam_app_state`), where each person can read and change only their own plan.
+
 **Live:** https://mq-wam.vercel.app
 
 ## Run locally
@@ -18,4 +20,5 @@ python3 -m http.server 8080   # http://localhost:8080
 index.html             the whole app (markup, styles, script)
 manifest.webmanifest   install settings
 icons/                 app icons
+schema.sql             database table and access rules
 ```
