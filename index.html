@@ -265,7 +265,7 @@ body.inlesson { overflow: hidden; }
 #course { max-width: 1120px; margin: 0 auto; color: var(--ink-2); scroll-margin-top: 200px; font-variant-numeric: tabular-nums; }
 #course h1:focus { outline: none; }
 :where(#course) p { margin: 0; max-width: 65ch; }
-#course :is(a, button, input, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#course :is(a, button, input, select, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .chead { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
 .cpanel { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; border-radius: 16px; background: #1f4e9e; color: #fff; }
 .cpanel h1 { font-size: 22px; line-height: 1.25; }
@@ -275,7 +275,9 @@ body.inlesson { overflow: hidden; }
 .cset { display: grid; gap: 12px; align-content: start; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); min-width: 0; }
 .cset h2 { font-size: 18px; color: var(--ink); }
 .cset > label { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; font-weight: 600; color: var(--ink); }
-.cset input[type="date"] { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; }
+.cset input[type="date"], .cset select { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; }
+.cset select { background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141826' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 18px; cursor: pointer; }
+.cset > .wide2 { grid-template-columns: minmax(0, 1fr) 110px; }
 .cset fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .cset legend { padding: 0; font-weight: 600; color: var(--ink); }
 .cset fieldset label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; min-height: 44px; cursor: pointer; }
@@ -940,7 +942,7 @@ var state = null;          // { target, place:{unit:session}, marks:{key:{got,pl
 
 function key(u, i) { return u.id + ":" + i; }
 function freshState() {
-  var s = { v: 3, target: 85, place: {}, marks: {}, finals: {}, learned: {}, course: { start: "2027-01-01", end: "2027-02-01", fast: true } };
+  var s = { v: 3, target: 85, place: {}, marks: {}, finals: {}, learned: {}, course: { start: "2027-01-01", end: "2027-02-01", fast: true, speed: 1.5 } };
   UNITS.forEach(function (u) {
     s.place[u.id] = u.home;
     s.finals[u.id] = null;
@@ -960,6 +962,7 @@ function learnKeys() {
   COURSE.forEach(function (c, i) { c.modules.forEach(function (m, j) { keys.push("course:" + i + ":" + j); }); });
   return keys;
 }
+var SPEEDS = [1, 1.25, 1.5, 1.75, 2];   // video speeds Coursera offers
 // Course dates must be real days, in order, and no more than a year apart.
 function goodCourse(c) {
   if (!c || !/^\d{4}-\d\d-\d\d$/.test(c.start) || !/^\d{4}-\d\d-\d\d$/.test(c.end)) return false;
@@ -973,7 +976,7 @@ function mergeState(saved) {
   if (typeof saved.target === "number") s.target = saved.target;
   if (saved.learned) learnKeys().forEach(function (k) { if (saved.learned[k] === true) s.learned[k] = true; });
   if (goodCourse(saved.course)) {
-    s.course = { start: saved.course.start, end: saved.course.end, fast: saved.course.fast !== false };
+    s.course = { start: saved.course.start, end: saved.course.end, fast: saved.course.fast !== false, speed: SPEEDS.indexOf(saved.course.speed) > -1 ? saved.course.speed : 1.5 };
     var t = saved.course.today, ok = learnKeys();
     if (t && /^\d{4}-\d\d-\d\d$/.test(t.day) && Array.isArray(t.keys)) {
       t = { day: t.day, keys: t.keys.filter(function (k) { return /^course:/.test(k) && ok.indexOf(k) > -1; }) };
@@ -2144,7 +2147,9 @@ function coursePlan(settings, learned, now) {
   var start = dayOf(settings.start), end = dayOf(settings.end), from = now > start ? now : start, p = { total: 0, done: 0, list: [] };
   COURSE.forEach(function (c, i) {
     c.modules.forEach(function (m, j) {
-      var x = { c: i, j: j, k: "course:" + i + ":" + j, name: m[0], h: settings.fast ? m[2] : m[1], optional: !!m[3], done: !!learned["course:" + i + ":" + j] };
+      // A faster video speed shortens only the videos. On the fast pace, count the same share of them as of the module.
+      var saved = m[3] / 60 * (1 - 1 / settings.speed), h = settings.fast ? m[2] - saved * m[2] / m[1] : m[1] - saved;
+      var x = { c: i, j: j, k: "course:" + i + ":" + j, name: m[0], h: h, optional: !!m[4], done: !!learned["course:" + i + ":" + j] };
       p.list.push(x);
       if (x.optional) return;
       p.total += x.h;
@@ -2187,13 +2192,14 @@ function buildCourse() {
     var ok = known(e.l, e.i);
     return '<li><span class="mark' + (ok ? " on" : "") + '">' + (ok ? icon("check") : icon("book")) + '</span><a href="' + lessonLink(e.l, e.i) + '"><b>' + esc(e.x.title) + "</b><small>" + esc(e.l.name) + ", about " + minutes(e.x) + " min" + (ok ? ", done" : "") + "</small></a></li>";
   }
+  var videoHours = COURSE.reduce(function (n, c) { return c.modules.reduce(function (n, m) { return n + (m[4] ? 0 : m[3] / 60); }, n); }, 0);
   var status = !p.left ? "Certificate complete" : over ? "The finish date has passed" : early ? (p.day === 0 ? "Starts tomorrow" : "Starts in " + (1 - p.day) + " days") : "Day " + p.day + " of " + p.span;
   var slip = Math.abs(p.ahead) < .5 ? "You're on pace." : p.ahead > 0 ? "You're " + howLong(p.ahead) + " ahead of an even pace." : "You're " + howLong(-p.ahead) + " behind an even pace. The plan below has spread it over the days left.";
   html = '<div class="chead"><div class="cpanel"><h1 tabindex="-1">' + COURSE_NAME + '</h1><p class="big2">' + status + "</p><p>" +
     (!p.left ? "Well done. Add it to your resume and LinkedIn, with your capstone beside it." : over ? "Choose a new finish date to rebuild the plan." : "<b>" + howLong(p.perDay) + " a day</b> to finish by " + fmt(p.end) + ". " + (early ? "" : slip)) +
     '</p><div class="cbar" role="img" aria-label="' + Math.round(100 * p.done / p.total) + '% done"><i style="width:' + 100 * p.done / p.total + '%"></i></div><p>' + Math.round(100 * p.done / p.total) + "% done, about " + Math.round(p.left) + " of " + Math.round(p.total) + " hours left</p></div>" +
     '<form class="cset"><h2>Your plan</h2><label>Start<input type="date" name="start" required value="' + set.start + '"></label><label>Finish<input type="date" name="end" required value="' + set.end + '"></label>' +
-    '<fieldset><legend>Pace</legend><label><input type="radio" name="fast" value="1"' + (set.fast ? " checked" : "") + '><span><b>Fast</b>Skip videos you already know, do every graded task</span></label><label><input type="radio" name="fast" value="0"' + (set.fast ? "" : " checked") + '><span><b>Full</b>Everything, at Coursera\'s stated hours</span></label></fieldset><p class="bad" role="alert"></p></form></div>';
+    '<fieldset><legend>Pace</legend><label><input type="radio" name="fast" value="1"' + (set.fast ? " checked" : "") + '><span><b>Fast</b>Skip videos you already know, do every graded task</span></label><label><input type="radio" name="fast" value="0"' + (set.fast ? "" : " checked") + '><span><b>Full</b>Everything, at Coursera\'s stated hours</span></label></fieldset><label class="wide2">Video speed<select name="speed">' + SPEEDS.map(function (v) { return '<option value="' + v + '"' + (v === set.speed ? " selected" : "") + ">" + v + "x</option>"; }).join("") + "</select></label><p>All the videos take about " + howLong(videoHours / set.speed) + ' at this speed. Labs, readings and quizzes take the same time.</p><p class="bad" role="alert"></p></form></div>';
   if (p.left && p.perDay > 2) {
     var twoDays = Math.ceil(p.left / 2), from = early ? p.start : today();
     html += '<p class="heavy">' + icon("clock") + "<span><b>This is a heavy plan.</b> At 2 hours a day you'd finish around " + fmt(plusDays(from, twoDays - 1)) + ". To make the earlier date, use days off for longer sessions.</span></p>";
@@ -2201,9 +2207,9 @@ function buildCourse() {
   if (p.left && !over) {
     // Today's list stays the same all day, so ticking one task doesn't pull in tomorrow's.
     var key = isoDay(early ? p.start : today()), saved = set.today, extra = null;
-    if (!dayList || dayList.day !== key || dayList.plan !== set.start + set.end + set.fast)
+    if (!dayList || dayList.day !== key || dayList.plan !== [set.start, set.end, set.fast, set.speed].join())
       dayList = saved && saved.day === key ? { day: key, keys: saved.keys } : { day: key, keys: p.list.filter(function (x) { return x.from === 0; }).map(function (x) { return x.k; }) };
-    dayList.plan = set.start + set.end + set.fast;
+    dayList.plan = [set.start, set.end, set.fast, set.speed].join();
     var now = p.list.filter(function (x) { return dayList.keys.indexOf(x.k) > -1; }), allDone = now.every(function (x) { return x.done; });
     for (var i = now[0].c; i < COURSE.length && !extra; i++) extra = extras(i).filter(function (e) { return !known(e.l, e.i); })[0];
     html += '<section class="today2"><h2>' + (early ? "Day 1, " + shortDay(p.start) : "Today") + '</h2><div class="two"><div><h3>' + (allDone ? "Course work done for " + (early ? "day 1" : "today") : "Course work") + '</h3><ul class="todo">' + now.map(function (x) { return moduleRow(x, "t"); }).join("") + "</ul></div><div><h3>Learn extra</h3>" +
@@ -2242,7 +2248,7 @@ function buildCourse() {
   });
   var form = page.querySelector(".cset");
   form.addEventListener("change", function (e) {
-    var next = { start: form.start.value, end: form.end.value, fast: form.fast.value === "1" };
+    var next = { start: form.start.value, end: form.end.value, fast: form.fast.value === "1", speed: +form.speed.value };
     if (!goodCourse(next)) { form.querySelector(".bad").textContent = "The finish date must be after the start date, within a year."; return; }
     state.course = next;
     save();

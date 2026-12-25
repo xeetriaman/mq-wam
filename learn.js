@@ -2333,30 +2333,30 @@ var EXTRA = { id: "ibm", name: "Beyond the IBM course", icon: "medal", topics: [
       task: "Practise the sales case aloud with a two-minute timer." }
   ] };
 // The certificate's courses. Module hours are from Coursera (October 2026); fast hours are an estimate for someone who knows the basics.
-// more: related lessons above. modules: [title, hours, fast hours, 1 if optional]. Ticks are saved by position, so never reorder.
+// more: related lessons above. modules: [title, hours, fast hours, video minutes, 1 if optional]. Ticks are saved by position, so never reorder.
 var COURSE = [
   { name: "Data science foundations", overlap: "", build: "A one-page note: three data roles and the skills each one asks for", more: ["COMP6210:0","study:0"],
-    modules: [["Defining data science",3,1], ["Data science topics",4,1], ["Applications and careers",3,1], ["Data literacy",2,0,1]] },
+    modules: [["Defining data science",3,1,41], ["Data science topics",4,1,63], ["Applications and careers",3,1,44], ["Data literacy",2,0,66,1]] },
   { name: "Tools: Git, Jupyter and more", overlap: "STAT6190 (R) and COMP6010 (Jupyter)", build: "A GitHub repository with a clean README", more: ["COMP6179:0","COMP8240:3"],
-    modules: [["Overview of tools",3,1], ["Languages of data science",1,0.5], ["Packages, APIs, data sets and models",2,0.5], ["Jupyter notebooks and JupyterLab",2,1], ["RStudio and GitHub",6,2], ["Final project",3,1.5]] },
+    modules: [["Overview of tools",3,1,39], ["Languages of data science",1,0.5,21], ["Packages, APIs, data sets and models",2,0.5,27], ["Jupyter notebooks and JupyterLab",2,1,21], ["RStudio and GitHub",6,2,29], ["Final project",3,1.5,0]] },
   { name: "Data science methodology", overlap: "COMP6200", build: "A one-page plan for a project of your own", more: ["COMP8240:0","COMP8851:0"],
-    modules: [["Problem, approach and data collection",3,1], ["Preparation, modelling and evaluation",2,1], ["Deployment and feedback",1,0.5], ["Final project and assessment",3,1.5]] },
+    modules: [["Problem, approach and data collection",3,1,22], ["Preparation, modelling and evaluation",2,1,22], ["Deployment and feedback",1,0.5,13], ["Final project and assessment",3,1.5,5]] },
   { name: "Python for data science and AI", overlap: "COMP6010", build: "A small tool that collects data from an API", more: ["COMP8240:5","COMP6179:11"],
-    modules: [["Python basics",3,0.5], ["Data structures",3,0.5], ["Programming fundamentals",6,1], ["Working with data in Python",6,2.5], ["APIs and data collection",7,3]] },
+    modules: [["Python basics",3,0.5,21], ["Data structures",3,0.5,16], ["Programming fundamentals",6,1,45], ["Working with data in Python",6,2.5,32], ["APIs and data collection",7,3,28]] },
   { name: "Python project", overlap: "", build: "The stock dashboard, with your own written findings", more: ["COMP6179:10"],
-    modules: [["Dashboard practice",4,2.5], ["Final project",3,2.5]] },
+    modules: [["Dashboard practice",4,2.5,10], ["Final project",3,2.5,0]] },
   { name: "Databases and SQL", overlap: "COMP6350", build: "Ten useful queries on one dataset, with notes", more: ["COMP6179:5","COMP6210:7"],
-    modules: [["Getting started with SQL",2,0.5], ["Relational databases and tables",3,1], ["Intermediate SQL",3,1.5], ["Databases from Python",5,2.5], ["Course assignment",3,2], ["Advanced SQL (bonus)",3,0,1]] },
+    modules: [["Getting started with SQL",2,0.5,19], ["Relational databases and tables",3,1,22], ["Intermediate SQL",3,1.5,31], ["Databases from Python",5,2.5,33], ["Course assignment",3,2,8], ["Advanced SQL (bonus)",3,0,24,1]] },
   { name: "Data analysis with Python", overlap: "STAT6190 and COMP6200", build: "A price model with a short explanation of its limits", more: ["COMP8107:1","COMP8107:4"],
-    modules: [["Importing data sets",2,1], ["Data wrangling",2,1], ["Exploratory data analysis",3,1.5], ["Model development",3,1.5], ["Evaluation and refinement",2,1], ["Final assignment",4,2.5]] },
+    modules: [["Importing data sets",2,1,20], ["Data wrangling",2,1,20], ["Exploratory data analysis",3,1.5,15], ["Model development",3,1.5,27], ["Evaluation and refinement",2,1,21], ["Final assignment",4,2.5,0]] },
   { name: "Data visualisation with Python", overlap: "", build: "An interactive Dash page with a clear message", more: ["COMP6179:3","COMP8210:6"],
-    modules: [["Introduction to visualisation tools",2,1], ["Basic and specialised charts",3,1.5], ["Advanced charts and maps",3,2], ["Dashboards with Plotly and Dash",5,4], ["Final project and exam",5,4]] },
+    modules: [["Introduction to visualisation tools",2,1,44], ["Basic and specialised charts",3,1.5,33], ["Advanced charts and maps",3,2,22], ["Dashboards with Plotly and Dash",5,4,28], ["Final project and exam",5,4,0]] },
   { name: "Machine learning with Python", overlap: "COMP6200", build: "A model comparison against a baseline", more: ["COMP8107:2","COMP8107:5","COMP8107:8"],
-    modules: [["Introduction to machine learning",2,0.5], ["Linear and logistic regression",3,1], ["Supervised learning models",4,2.5], ["Unsupervised learning models",3,2], ["Evaluating and validating models",4,2], ["Final project and exam",4,3.5]] },
+    modules: [["Introduction to machine learning",2,0.5,52], ["Linear and logistic regression",3,1,38], ["Supervised learning models",4,2.5,39], ["Unsupervised learning models",3,2,31], ["Evaluating and validating models",4,2,39], ["Final project and exam",4,3.5,7]] },
   { name: "Applied capstone", overlap: "", build: "Your main portfolio project, with report and slides", more: ["present:0","marks:1"],
-    modules: [["Introduction and data collection",4,3], ["Exploratory data analysis",2,2], ["Interactive visuals and dashboard",3,3], ["Predictive analysis",1,1], ["Present your insights",4,3.5]] },
+    modules: [["Introduction and data collection",4,3,10], ["Exploratory data analysis",2,2,2], ["Interactive visuals and dashboard",3,3,2], ["Predictive analysis",1,1,1], ["Present your insights",4,3.5,8]] },
   { name: "Generative AI for data science", overlap: "", build: "A checked AI-assisted analysis, with notes on what you corrected", more: ["COMP8230:6"],
-    modules: [["Data science and generative AI",5,2], ["Using generative AI in data science",7,4], ["Final project and exam",2,1.5]] },
+    modules: [["Data science and generative AI",5,2,80], ["Using generative AI in data science",7,4,49], ["Final project and exam",2,1.5,13]] },
   { name: "Career guide and interviews", overlap: "", build: "An updated resume and three interview stories", more: ["jobs:0","present:5"],
-    modules: [["Building a foundation",4,1.5], ["Applying and preparing",3,1.5], ["Interviewing",3,1.5]] }
+    modules: [["Building a foundation",4,1.5,63], ["Applying and preparing",3,1.5,39], ["Interviewing",3,1.5,79]] }
 ];
