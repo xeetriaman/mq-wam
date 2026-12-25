@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: light, airy dashboard. Top bar, score hero, a session stepper, then each session as a section of unit tiles
-   whose segmented bar shows every assessment at a glance; a tile opens full width to edit its tasks. Light theme by design. */
+/* Layout idea: home is the course WAM and one card per semester. A card opens that semester alone, as a short list of units;
+   a unit opens to edit its tasks. Charts and tools stay folded away. Light theme by design. */
 :root {
   color-scheme: light;
   --bg: #f6f7fb;
@@ -23,7 +23,7 @@
   --soft: #f1f3f8;
   --ink: #141826;
   --ink-2: #3b4256;
-  --muted: #7a8299;
+  --muted: #626a80;
   --line: #e6e9f1;
   --accent: #3d5afe;
   --accent-soft: #eef1ff;
@@ -84,11 +84,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .save svg { width: 14px; height: 14px; color: var(--hd); }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .score { padding: 22px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
 .score .big { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 4px; }
 .score .big b { font-family: var(--font-display); font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+.score .seg { margin-top: 14px; }
 .score p { margin: 0; color: var(--ink-2); font-size: 13px; max-width: 34ch; }
 .ring { width: 136px; height: 136px; position: relative; }
 .ring svg { width: 136px; height: 136px; transform: rotate(-90deg); }
@@ -104,7 +104,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .jtrack i.on { background: var(--ink); }
 .jlab { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px; }
 
-.side { display: grid; grid-template-rows: auto 1fr 1fr; gap: 16px; }
 .kpis { display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px; }
 .kpi { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
 .kpi + .kpi { border-left: 1px solid var(--line); }
@@ -123,24 +122,29 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .seg button { border: 0; background: none; padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .seg .lbl { font-size: 12px; color: var(--muted); padding: 7px 8px 7px 10px; align-self: center; }
-.icons { display: inline-flex; gap: 6px; }
-.ibtn { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); transition: border-color .15s ease, transform .08s ease; }
-.ibtn:hover { border-color: var(--ink-2); }
-.ibtn:active { transform: scale(.95); }
-.toast { font-size: 12px; color: var(--muted); min-height: 18px; }
+.toast:not(:empty) { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 13px; }
 
-/* Session stepper */
-.stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 6px; }
-.step-btn { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s ease; }
-.step-btn:hover { border-color: var(--ink-2); }
-.step-btn .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.step-btn b { font-family: var(--font-display); font-weight: 600; font-size: 14px; }
-.step-btn small { color: var(--muted); font-size: 12px; }
-.dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--gb); color: var(--g); }
-.dot svg { width: 12px; height: 12px; stroke-width: 2.4; }
+/* Semester cards */
+.sems { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 20px 0; }
+.sem { display: flex; flex-direction: column; gap: 14px; padding: 20px; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: border-color .15s ease; }
+.sem:hover { border-color: var(--ink-2); }
+.sem:focus-visible, summary:focus-visible, .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.semtop { display: flex; justify-content: space-between; gap: 12px; }
+.semtop h2 { font-size: 20px; }
+.semtop small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.semwam { text-align: right; }
+.semwam b { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1.1; }
+.semwam small { font-size: 12px; }
+.sem ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.sem li { display: flex; justify-content: space-between; gap: 12px; }
+.sem li b { color: var(--g); font-weight: 700; }
+.more > summary { cursor: pointer; padding: 12px 4px; font-weight: 600; color: var(--ink-2); }
+.extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; align-items: start; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; font-size: 13px; font-weight: 600; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
 
 /* Sessions */
-.session { margin-top: 30px; scroll-margin-top: 16px; }
+.session h2 { margin-top: 4px; }
 .shead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px; margin-bottom: 12px; }
 .shead h2 { font-size: 22px; }
 .shead .when { color: var(--muted); font-size: 13px; margin-top: 2px; }
@@ -228,39 +232,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .foot { margin-top: 40px; font-size: 12px; color: var(--muted); max-width: 70ch; }
 
 
-/* Wide layout with side rails */
-.layout { display: block; }
-.rail { display: none; }
-@media (min-width: 1240px) {
-  .wrap { max-width: 1480px; }
-  .layout { display: grid; grid-template-columns: 236px minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
-  .rail { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
-  .stepper { display: none; }
-}
-@media (max-width: 1239px) {
-  .rail.right { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 30px; }
-}
-.rail > * { flex: none; }
 .rcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
 .rcard h3 { font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .rcard h3 svg { width: 16px; height: 16px; color: var(--muted); }
-.crest { padding: 18px 16px; background: linear-gradient(150deg, #eef1ff 0%, #ffffff 55%, #e6f7f1 100%); }
-.crest .cmark svg { width: 46px; height: 46px; display: block; filter: drop-shadow(0 6px 12px rgba(61, 90, 254, .25)); }
-.crest b { display: block; font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-top: 14px; line-height: 1.2; color: var(--ink); }
-.crest span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
-.crest .cline { display: flex; gap: 4px; margin-top: 14px; }
-.crest .cline i { flex: 1; height: 4px; border-radius: 999px; background: #5b74ff; }
-.crest .cline i:nth-child(2) { background: #3f8fd0; } .crest .cline i:nth-child(3) { background: #2a99a6; } .crest .cline i:nth-child(4) { background: #12a17a; }
-.navlist { display: flex; flex-direction: column; gap: 2px; }
-.navlist button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 8px; }
-.navlist button:hover { background: var(--soft); }
-.navlist .nl { flex: 1; min-width: 0; }
-.navlist .nl b { display: block; font-size: 13px; font-weight: 600; }
-.navlist .nl small { color: var(--muted); font-size: 11.5px; }
-.navlist .nv { font-family: var(--font-display); font-weight: 600; font-size: 15px; }
 .legend { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; font-size: 12.5px; color: var(--ink-2); align-items: center; }
-.motto { font-family: var(--font-display); font-size: 17px; font-weight: 500; line-height: 1.35; color: var(--ink); margin: 0; }
-.motto + small { display: block; color: var(--muted); font-size: 12px; margin-top: 8px; }
 .uplist { display: flex; flex-direction: column; gap: 10px; }
 .up { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; }
 .up .ticon { width: 34px; height: 34px; }
@@ -279,16 +254,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .bar-row .hrs { text-align: right; font-weight: 600; }
 .rnote { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
 
-/* Assessment rows on each tile */
-.trows { display: flex; flex-direction: column; gap: 10px; }
-.tr { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: start; }
-.tr .ticon { width: 30px; height: 30px; border-radius: 9px; }
-.tr .ticon svg { width: 15px; height: 15px; }
-.tr .tn { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--ink); }
-.tr .tm { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
-.tr .ta { font-size: 12px; color: var(--ink-2); margin-top: 3px; line-height: 1.45; }
-.tr .tv { font-family: var(--font-display); font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 8px; background: var(--soft); color: var(--ink-2); white-space: nowrap; }
-.tr .tv.real { background: var(--gb); color: var(--g); }
 .task .tabout { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
 
 /* Insights */
@@ -324,11 +289,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .hard small { color: var(--muted); }
 
 /* Deadline map (timetable) */
-.ttwrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 12px; }
-.tthead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-.tthead b { font-family: var(--font-display); font-size: 14px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
-.tthead b svg { width: 15px; height: 15px; color: var(--muted); }
-.tthead small { color: var(--muted); font-size: 11.5px; }
+.ttwrap summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+.ttwrap[open] summary { margin-bottom: 10px; }
+.ttwrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 16px; }
 .ttscroll { overflow-x: auto; }
 .tt { display: grid; grid-template-columns: 82px repeat(15, minmax(30px, 1fr)); min-width: 600px; font-size: 11px; }
 .tt .c { height: 34px; display: grid; place-items: center; border-left: 1px solid var(--line); position: relative; }
@@ -355,10 +318,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 @media (max-width: 760px) { .insights { grid-template-columns: 1fr; } }
 
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; }
-  .side { grid-template-rows: auto; }
-  .grid { grid-template-columns: 1fr; }
-  .stepper { grid-template-columns: repeat(2, 1fr); }
+  .grid, .sems { grid-template-columns: 1fr; }
 }
 @media (max-width: 440px) {
   .wrap { padding: 0 16px 56px; }
@@ -400,27 +360,20 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
     </form>
   </dialog>
 
-  <div class="layout">
-  <aside class="rail left" aria-label="Course overview">
-    <div class="rcard crest"><div class="cmark"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="LG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b74ff"/><stop offset="1" stop-color="#12a17a"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#LG2)"/><path d="M12 33l8-9 7 5 9-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="33" r="3" fill="#fff"/><circle cx="20" cy="24" r="3" fill="#fff"/><circle cx="27" cy="29" r="3" fill="#fff"/><circle cx="36" cy="16" r="3.6" fill="#fff"/></svg></div><b>Master of Data Science</b><span>160 credit points · 4 sessions</span><div class="cline"><i></i><i></i><i></i><i></i></div></div>
-    <div class="rcard"><h3><svg class="ic" data-ic="calendar"></svg>Sessions</h3><div class="navlist" id="railNav"></div></div>
-    <div class="rcard"><h3><svg class="ic" data-ic="medal"></svg>Grade bands</h3>
-      <div class="legend">
-        <span class="pill g-HD">HD</span><span>85 to 100 · High Distinction</span>
-        <span class="pill g-D">D</span><span>75 to 84 · Distinction</span>
-        <span class="pill g-Cr">Cr</span><span>65 to 74 · Credit</span>
-        <span class="pill g-P">P</span><span>50 to 64 · Pass</span>
-        <span class="pill g-F">F</span><span>Below 50 · Fail</span>
-      </div></div>
-    <div class="rcard"><p class="motto">One assessment at a time. Every real mark you log makes the plan sharper.</p></div>
-  </aside>
   <main>
-  <section class="hero" aria-live="polite">
+  <div id="home">
+  <section aria-live="polite">
     <div class="panel score">
       <div>
         <div class="eyebrow">Projected course WAM</div>
         <div class="big"><b id="wam">0.0</b><span class="pill" id="wamGrade">D</span></div>
         <p id="need"></p>
+    <div class="seg" role="group" aria-label="Course target">
+      <span class="lbl">Target</span>
+      <button type="button" data-target="75">75</button>
+      <button type="button" data-target="80">80</button>
+      <button type="button" data-target="85">85 HD</button>
+    </div>
       </div>
       <div class="ring" id="ring">
         <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -435,40 +388,33 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
         <div class="jlab"><span id="jdone"></span><span>Finish · June 2028</span></div>
       </div>
     </div>
-    <div class="side">
+  </section>
+  <nav class="sems" id="sems" aria-label="Semesters"></nav>
+  <details class="more">
+    <summary>Deadlines, charts and tools</summary>
+    <div class="extras">
+      <div class="panel note next"><span class="nicon"><svg class="ic" data-ic="flag"></svg></span><div><div class="eyebrow">Next up</div><p id="next"></p></div></div>
       <div class="panel kpis">
         <div class="kpi"><svg class="ic" data-ic="gauge"></svg><b id="gpa">0.00</b><span>GPA of 7</span></div>
         <div class="kpi"><svg class="ic" data-ic="medal"></svg><b id="hdCount">0</b><span>HD results</span></div>
         <div class="kpi"><svg class="ic" data-ic="pen"></svg><b id="realCount">0</b><span>Real marks</span></div>
       </div>
-      <div class="panel note next"><span class="nicon"><svg class="ic" data-ic="flag"></svg></span><div><div class="eyebrow">Next up</div><p id="next"></p></div></div>
-      <div class="panel note"><span class="nicon"><svg class="ic" data-ic="spark"></svg></span><div><div class="eyebrow">Momentum</div><p id="momentum"></p></div></div>
     </div>
-  </section>
-
-  <div class="toolbar">
-    <div class="seg" role="group" aria-label="Course target">
-      <span class="lbl">Target</span>
-      <button type="button" data-target="75">75</button>
-      <button type="button" data-target="80">80</button>
-      <button type="button" data-target="85">85 HD</button>
+    <div class="extras">
+    <div class="rcard"><h3><svg class="ic" data-ic="flag"></svg>Deadlines</h3><div class="uplist" id="upcoming"></div></div>
+    <div class="rcard"><h3><svg class="ic" data-ic="chart"></svg>Projected grade mix</h3>
+      <div class="donutwrap"><svg viewBox="0 0 42 42" id="donut" aria-hidden="true"></svg><div class="donut-legend" id="donutLegend"></div></div></div>
+    <div class="rcard"><h3><svg class="ic" data-ic="clock"></svg>Assessment hours by session</h3><div class="bars" id="workload"></div>
+      <div class="rnote">Indicative time on task from the 2026 unit guides, for assessments only.</div></div>
+    <div class="rcard"><h3><svg class="ic" data-ic="medal"></svg>Grade bands</h3>
+      <div class="legend">
+        <span class="pill g-HD">HD</span><span>85 to 100 · High Distinction</span>
+        <span class="pill g-D">D</span><span>75 to 84 · Distinction</span>
+        <span class="pill g-Cr">Cr</span><span>65 to 74 · Credit</span>
+        <span class="pill g-P">P</span><span>50 to 64 · Pass</span>
+        <span class="pill g-F">F</span><span>Below 50 · Fail</span>
+      </div></div>
     </div>
-    <div class="seg" role="group" aria-label="Plan open tasks at">
-      <span class="lbl">Plan open tasks</span>
-      <button type="button" data-bulk="75">75%</button>
-      <button type="button" data-bulk="80">80%</button>
-      <button type="button" data-bulk="85">85%</button>
-      <button type="button" data-bulk="90">90%</button>
-    </div>
-    <div class="icons">
-      <button type="button" class="ibtn" id="expand" title="Open all units" aria-label="Open all units"><svg class="ic" data-ic="expand"></svg></button>
-      <button type="button" class="ibtn" id="collapse" title="Close all units" aria-label="Close all units"><svg class="ic" data-ic="collapse"></svg></button>
-      <button type="button" class="ibtn" id="copy" title="Copy summary" aria-label="Copy summary"><svg class="ic" data-ic="copy"></svg></button>
-      <button type="button" class="ibtn" id="reset" title="Reset plan (keeps real marks)" aria-label="Reset plan, keeping real marks"><svg class="ic" data-ic="reset"></svg></button>
-    </div>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-
   <section class="insights">
     <div class="panel ins">
       <h3><svg class="ic" data-ic="chart"></svg>WAM journey</h3>
@@ -483,19 +429,23 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
     </div>
   </section>
 
-  <nav class="stepper" id="stepper" aria-label="Sessions"></nav>
-  <div id="timeline"></div>
-
+    <div class="toolbar">
+    <div class="seg" role="group" aria-label="Plan open tasks at">
+      <span class="lbl">Plan open tasks</span>
+      <button type="button" data-bulk="75">75%</button>
+      <button type="button" data-bulk="80">80%</button>
+      <button type="button" data-bulk="85">85%</button>
+      <button type="button" data-bulk="90">90%</button>
+    </div>
+      <button type="button" class="btn" id="copy"><svg class="ic" data-ic="copy"></svg><span>Copy summary</span></button>
+      <button type="button" class="btn" id="reset"><svg class="ic" data-ic="reset"></svg><span>Reset plan, keep real marks</span></button>
+    </div>
   <p class="foot">Assessment names, weights and timing come from Macquarie's 2026 unit guides and can change each session, so check each guide when you enrol. Striped segments are planned marks; solid segments are real marks. WAM is the credit-point weighted average of unit marks: HD 85+, D 75 to 84, Cr 65 to 74, P 50 to 64, F below 50.</p>
-  </main>
-  <aside class="rail right" aria-label="Coming up and workload">
-    <div class="rcard"><h3><svg class="ic" data-ic="flag"></svg>Deadlines</h3><div class="uplist" id="upcoming"></div></div>
-    <div class="rcard"><h3><svg class="ic" data-ic="chart"></svg>Projected grade mix</h3>
-      <div class="donutwrap"><svg viewBox="0 0 42 42" id="donut" aria-hidden="true"></svg><div class="donut-legend" id="donutLegend"></div></div></div>
-    <div class="rcard"><h3><svg class="ic" data-ic="clock"></svg>Assessment hours by session</h3><div class="bars" id="workload"></div>
-      <div class="rnote">Indicative time on task from the 2026 unit guides, for assessments only.</div></div>
-  </aside>
+  </details>
   </div>
+  <div id="timeline"></div>
+  <div class="toast" id="toast" role="status"></div>
+  </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
@@ -558,7 +508,7 @@ function icon(name) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="t
 // got = your real mark (out of w). final = official unit result.
 // start = Monday of week 1; breakAfter = teaching week before the 2-week recess; est = dates are estimates.
 var SESSIONS = [
-  { id: "S2-2026", name: "Session 2, 2026", when: "Jul to Nov 2026 · now", term: "S2", start: "2026-07-27", breakAfter: 8 },
+  { id: "S2-2026", name: "Session 2, 2026", when: "Jul to Nov 2026", term: "S2", start: "2026-07-27", breakAfter: 8 },
   { id: "S1-2027", name: "Session 1, 2027", when: "Feb to Jun 2027", term: "S1", start: "2027-02-22", breakAfter: 6 },
   { id: "S2-2027", name: "Session 2, 2027", when: "Jul to Nov 2027", term: "S2", start: "2027-07-26", breakAfter: 8 },
   { id: "S1-2028", name: "Session 1, 2028", when: "Feb to Jun 2028 · finish line", term: "S1", start: "2028-02-21", breakAfter: 6, est: true }
@@ -931,40 +881,20 @@ function txt(tag, cls, value) { var n = document.createElement(tag); if (cls) n.
 function toast(msg) { var t = document.getElementById("toast"); t.textContent = msg; clearTimeout(toast.h); toast.h = setTimeout(function () { t.textContent = ""; }, 2500); }
 var openCards = {};
 
-function buildStepper() {
-  var rn = document.getElementById("railNav");
-  rn.innerHTML = "";
-  SESSIONS.forEach(function (s) {
-    var b = el("button"); b.type = "button";
-    s.railDot = el("span", "dot");
-    var l = el("span", "nl");
-    l.appendChild(txt("b", null, s.name));
-    s.railInfo = txt("small", null, "");
-    l.appendChild(s.railInfo);
-    s.railVal = el("span", "nv");
-    b.appendChild(s.railDot); b.appendChild(l); b.appendChild(s.railVal);
-    b.addEventListener("click", function () {
-      var t = document.getElementById("sess-" + s.id);
-      if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    rn.appendChild(b);
-  });
-  var nav = document.getElementById("stepper");
+function buildCards() {
+  var nav = document.getElementById("sems");
   nav.innerHTML = "";
   SESSIONS.forEach(function (s) {
-    var b = el("button", "step-btn"); b.type = "button";
-    var top = el("div", "top");
-    s.stepTitle = txt("b", null, s.name.replace("Session ", "S").replace(",", ""));
-    s.stepDot = el("span", "dot");
-    top.appendChild(s.stepTitle); top.appendChild(s.stepDot);
-    s.stepInfo = txt("small", null, "");
-    b.appendChild(top); b.appendChild(s.stepInfo);
-    b.addEventListener("click", function () {
-      var t = document.getElementById("sess-" + s.id);
-      if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    nav.appendChild(b);
+    s.cardEl = el("a", "sem");
+    s.cardEl.href = "#" + s.id;
+    nav.appendChild(s.cardEl);
   });
+}
+// The address picks the view, so the phone's back button returns home.
+function showView() {
+  var s = sessionOf(location.hash.slice(1));
+  document.getElementById("home").hidden = !!s;
+  SESSIONS.forEach(function (x) { document.getElementById("sess-" + x.id).hidden = x !== s; });
 }
 
 function buildTimeline() {
@@ -973,6 +903,9 @@ function buildTimeline() {
   SESSIONS.forEach(function (s) {
     var sec = el("section", "session");
     sec.id = "sess-" + s.id;
+    var back = txt("a", "back", "← All semesters");
+    back.href = "#";
+    sec.appendChild(back);
     var head = el("div", "shead");
     var left = el("div");
     left.appendChild(txt("h2", null, s.name));
@@ -984,21 +917,19 @@ function buildTimeline() {
     sec.appendChild(head);
     s.warnEl = el("div", "warn");
     sec.appendChild(s.warnEl);
-    var tw = el("div", "ttwrap");
-    var th = el("div", "tthead");
-    th.appendChild(el("b", null, icon("calendar") + "Deadline map"));
-    th.appendChild(txt("small", null, (s.est ? "Estimated dates · " : "") + "Filled = real mark · ring = planned · size = weight"));
-    tw.appendChild(th);
-    var sc = el("div", "ttscroll");
-    s.ttEl = el("div", "tt");
-    sc.appendChild(s.ttEl);
-    tw.appendChild(sc);
-    sec.appendChild(tw);
     var grid = el("div", "grid");
     var units = unitsIn(s.id);
     if (!units.length) grid.appendChild(txt("div", "empty", "No units planned here. Move one in from another session."));
     units.forEach(function (u) { grid.appendChild(buildUnit(u)); });
     sec.appendChild(grid);
+    var tw = el("details", "ttwrap");
+    tw.appendChild(txt("summary", null, "Deadline map"));
+    var sc = el("div", "ttscroll");
+    s.ttEl = el("div", "tt");
+    sc.appendChild(s.ttEl);
+    tw.appendChild(sc);
+    tw.appendChild(txt("div", "rnote", (s.est ? "Estimated dates. " : "") + "Filled is a real mark, a ring is planned, and size shows weight."));
+    sec.appendChild(tw);
     tl.appendChild(sec);
   });
 }
@@ -1034,33 +965,6 @@ function buildUnit(u) {
     return s;
   });
   head.appendChild(bar);
-  var hd = hardness(u);
-  var hm = el("div", "hard lv" + hd.lv);
-  var b5 = el("span", "bars5");
-  for (var z = 1; z <= 5; z++) b5.appendChild(el("i", z <= hd.lv ? "on" : ""));
-  hm.appendChild(txt("span", null, "Hardness"));
-  hm.appendChild(b5);
-  hm.appendChild(txt("b", null, hd.label));
-  hm.appendChild(txt("small", null, hd.why));
-  hm.title = "Estimated hardness " + hd.score + "/100";
-  head.appendChild(hm);
-
-  var rows = el("div", "trows");
-  u.rows = u.tasks.map(function (t) {
-    var r = el("div", "tr");
-    r.appendChild(el("span", "ticon", icon(t.t)));
-    var mid = el("div");
-    mid.appendChild(txt("div", "tn", t.name));
-    mid.appendChild(txt("div", "tm", t.w + "% · " + t.when + (t.hrs ? " · ~" + t.hrs + " h" : "") + (t.ai ? " · AI " + t.ai.toLowerCase() : "") + (t.tags && t.tags.indexOf("Group") > -1 ? " · Group" : "")));
-    if (t.about) mid.appendChild(txt("div", "ta", t.about));
-    r.appendChild(mid);
-    var v = el("span", "tv");
-    r.appendChild(v);
-    rows.appendChild(r);
-    return v;
-  });
-  head.appendChild(rows);
-
   var foot = el("div", "ufoot");
   u.footEl = txt("span", null, "");
   u.moreEl = el("span", "more");
@@ -1113,13 +1017,23 @@ function buildUnit(u) {
   });
   sel.addEventListener("change", function () {
     state.place[u.id] = sel.value; openCards[u.id] = true; save(); rebuild();
-    var target = document.getElementById("sess-" + sel.value);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    location.hash = sel.value;
     toast(u.id + " moved to " + sessionOf(sel.value).name + ".");
   });
   mv.appendChild(sel);
   actions.appendChild(mv);
   body.appendChild(actions);
+
+  var hd = hardness(u);
+  var hm = el("div", "hard lv" + hd.lv);
+  var b5 = el("span", "bars5");
+  for (var z = 1; z <= 5; z++) b5.appendChild(el("i", z <= hd.lv ? "on" : ""));
+  hm.appendChild(txt("span", null, "Hardness"));
+  hm.appendChild(b5);
+  hm.appendChild(txt("b", null, hd.label));
+  hm.appendChild(txt("small", null, hd.why));
+  hm.title = "Estimated hardness " + hd.score + "/100";
+  body.appendChild(hm);
 
   var facts = el("div", "facts");
   function fact(ic, text) { var f = el("span", "fact", icon(ic)); f.appendChild(document.createTextNode(text)); facts.appendChild(f); }
@@ -1216,9 +1130,6 @@ function update() {
       var blank = done && !isReal;   // finished unit, task mark not entered
       u.segs[i].className = "s g-" + tg + (isReal ? "" : " plan");
       u.segs[i].firstChild.style.width = (blank ? 0 : pct) + "%";
-      u.rows[i].className = "tv g-" + (blank ? "none" : tg) + (isReal ? " real" : "");
-      u.rows[i].textContent = (blank ? "–" : show(v)) + " / " + t.w;
-      u.rows[i].title = isReal ? "Real mark" : blank ? "Not entered" : "Planned mark";
       // expanded task
       t.ui.box.className = "task g-" + tg + (isReal ? " done" : "");
       t.ui.val.innerHTML = "<b>" + show(v) + " <small>/ " + t.w + " · " + Math.round(pct) + "%</small></b>" +
@@ -1248,15 +1159,22 @@ function update() {
     s.wamEl.innerHTML = "<b>" + (units.length ? w.toFixed(1) : "–") + "</b><span>Session WAM</span>";
     s.cpEl.innerHTML = "<b>" + cp + "</b><span>Credit points</span>";
     s.gEl.textContent = units.length ? g : "–"; s.gEl.className = "pill g-" + g;
-    var allDone = units.length && units.every(unitDone);
-    var started = units.some(function (u) { return unitDone(u) || unitHasReal(u); });
-    s.stepDot.className = "dot g-" + g;
-    s.stepDot.innerHTML = icon(allDone ? "check" : started ? "clock" : "dot");
-    s.stepInfo.textContent = units.length + " units · " + (units.length ? w.toFixed(1) + " " + g : "empty");
-    s.railDot.className = "dot g-" + g; s.railDot.innerHTML = s.stepDot.innerHTML;
-    s.railInfo.textContent = s.when.split(" · ")[0];
-    s.railVal.textContent = units.length ? w.toFixed(1) : "–";
-    s.railVal.style.color = units.length ? "var(--" + g.toLowerCase() + ")" : "var(--muted)";
+    s.cardEl.innerHTML = "";
+    var top = el("div", "semtop"), name = el("div"), num = el("div", "semwam g-" + g);
+    name.appendChild(txt("h2", null, s.name));
+    name.appendChild(txt("small", null, s.when));
+    num.appendChild(txt("b", null, units.length ? w.toFixed(1) : "–"));
+    num.appendChild(txt("small", null, units.length && units.every(unitDone) ? "Final WAM" : "Planned WAM"));
+    top.appendChild(name); top.appendChild(num);
+    s.cardEl.appendChild(top);
+    var ul = el("ul");
+    units.forEach(function (u) {
+      var m = unitMark(u), li = el("li", "g-" + (unitDone(u) ? grade(m) : "none"));
+      li.appendChild(txt("span", null, u.name));
+      li.appendChild(txt("b", null, m));
+      ul.appendChild(li);
+    });
+    s.cardEl.appendChild(ul);
     var warns = [];
     if (cp > 40) warns.push(cp + " credit points is above the standard 40 cp full-time load.");
     units.forEach(function (u) { if (u.offered.indexOf(s.term) === -1) warns.push(u.id + " ran only in " + u.offered.join(" & ") + " in 2026."); });
@@ -1277,11 +1195,11 @@ function update() {
   tg.setAttribute("x1", 60 + 42 * Math.cos(ang)); tg.setAttribute("y1", 60 + 42 * Math.sin(ang));
   tg.setAttribute("x2", 60 + 58 * Math.cos(ang)); tg.setAttribute("y2", 60 + 58 * Math.sin(ang));
 
-  var pts = 0, cpAll = 0, hd = 0, realN = 0, fixed = 0, restCp = 0, doneCp = 0, dist = 0;
+  var pts = 0, cpAll = 0, hd = 0, realN = 0, fixed = 0, restCp = 0, doneCp = 0;
   UNITS.forEach(function (u) {
     var m = unitMark(u), gr = grade(m);
     pts += GPA[gr] * u.cp; cpAll += u.cp;
-    if (unitDone(u)) { fixed += m * u.cp; doneCp += u.cp; if (gr === "HD") hd++; if (gr === "HD" || gr === "D") dist++; }
+    if (unitDone(u)) { fixed += m * u.cp; doneCp += u.cp; if (gr === "HD") hd++; }
     else restCp += u.cp;
     u.tasks.forEach(function (t, i) { if (state.marks[key(u, i)].got != null) realN++; });
   });
@@ -1319,11 +1237,6 @@ function update() {
     nx.textContent = nxt.u.id + " " + nxt.t.name.toLowerCase() + ", " + (nd.exam ? "exam period from " + fmt(nd.d) : nxt.t.when) + ". " +
       (nn.pct != null && nn.pct > 0 && nn.pct <= 100 ? "Aim for " + Math.ceil(nxt.t.w * Math.ceil(nn.pct) / 100 * 2) / 2 + " / " + nxt.t.w + " to keep this unit on " + target + "." : "Worth " + nxt.t.w + "% of the unit.");
   } else nx.textContent = "Nothing left to plan.";
-
-  var doneUnits = UNITS.filter(unitDone).length;
-  document.getElementById("momentum").textContent = doneUnits
-    ? doneUnits + " of " + UNITS.length + " units done, " + dist + " at Distinction or above. " + realN + " real task marks recorded."
-    : "Enter your first real mark to start the streak.";
 
   document.querySelectorAll("[data-target]").forEach(function (b) {
     b.setAttribute("aria-pressed", String(Number(b.dataset.target) === target));
@@ -1481,7 +1394,7 @@ function renderRight() {
   });
 }
 
-function rebuild() { buildStepper(); buildTimeline(); update(); }
+function rebuild() { buildCards(); buildTimeline(); update(); showView(); }
 
 // ===== Wire up =====
 document.querySelectorAll("svg[data-ic]").forEach(function (s) {
@@ -1489,7 +1402,6 @@ document.querySelectorAll("svg[data-ic]").forEach(function (s) {
   s.innerHTML = ICONS[s.dataset.ic];
 });
 state = mergeState(loadLocal());
-openCards.COMP6200 = true;
 rebuild();
 
 document.querySelectorAll("[data-target]").forEach(function (b) {
@@ -1505,8 +1417,6 @@ document.querySelectorAll("[data-bulk]").forEach(function (b) {
     save(); update(); toast("Every open task planned at " + pct + "%.");
   });
 });
-document.getElementById("expand").addEventListener("click", function () { UNITS.forEach(function (u) { setOpen(u, true); }); update(); });
-document.getElementById("collapse").addEventListener("click", function () { UNITS.forEach(function (u) { setOpen(u, false); }); update(); });
 document.getElementById("reset").addEventListener("click", function () {
   var fresh = freshState();
   UNITS.forEach(function (u) {
@@ -1529,6 +1439,7 @@ document.getElementById("copy").addEventListener("click", function () {
     navigator.clipboard.writeText(lines.join("\n")).then(function () { toast("Summary copied."); }, function () { toast("Copying is blocked here."); });
   } catch (e) { toast("Copying is blocked here."); }
 });
+window.addEventListener("hashchange", function () { showView(); window.scrollTo(0, 0); });
 connectAccount();
 </script>
 </body>
