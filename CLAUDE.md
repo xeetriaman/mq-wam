@@ -1,6 +1,6 @@
 # mq-wam
 
-WAM planner for Macquarie's Master of Data Science: one static `index.html` (no build step), installable as a PWA, deployed on Vercel from `main` (https://mq-wam.vercel.app).
+WAM planner for Macquarie's Master of Data Science: one static `index.html` plus topic data in `learn.js` (no build step), installable as a PWA, deployed on Vercel from `main` (https://mq-wam.vercel.app).
 
 ## Skills
 

@@ -83,6 +83,32 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .save span { overflow: hidden; text-overflow: ellipsis; }
 .save svg { width: 14px; height: 14px; color: var(--hd); }
 
+/* Tabs and Learn page */
+.tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+.tabs a { padding: 10px 18px; border-radius: 999px; color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.tabs a[aria-current] { background: var(--ink); color: #fff; }
+.tabs a:focus-visible, .topic a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+#learn { max-width: 860px; margin: 0 auto; color: var(--ink-2); }
+#learn > h1 { font-size: 28px; color: var(--ink); margin-top: 8px; }
+#learn > h2 { font-size: 20px; color: var(--ink); margin: 32px 0 4px; }
+#learn > p { margin: 4px 0 0; max-width: 65ch; }
+.lhead { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+.lhead h3 { font-size: 16px; color: var(--ink); }
+.lcount { font-size: 13px; }
+.lbar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.lbar i { display: block; height: 100%; border-radius: 999px; background: var(--hd); transition: width .25s ease; }
+.topics { list-style: none; margin: 0; padding: 0; }
+.topic { display: grid; grid-template-columns: 24px 1fr; gap: 4px 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.topic input { width: 22px; height: 22px; margin: 0; accent-color: var(--hd); cursor: pointer; }
+.topic label { font-weight: 600; font-size: 15px; color: var(--ink); cursor: pointer; }
+.topic label small { font-weight: 500; font-size: 13px; color: var(--ink-2); }
+.topic div { grid-column: 2; max-width: 65ch; }
+.topic div b { color: var(--ink); }
+.topic a { color: var(--accent); font-weight: 600; display: inline-block; padding: 6px 0; }
+.ready { display: flex; gap: 10px; align-items: center; padding: 12px 14px; margin: 4px 0 8px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); font-size: 13.5px; }
+.ready svg { color: var(--accent); }
+
 /* Hero */
 .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -396,6 +422,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
     <button type="button" class="acct" id="account">Log in</button>
   </header>
 
+  <nav class="tabs" aria-label="Pages">
+    <a href="#" id="tabMarks">Marks</a>
+    <a href="#learn" id="tabLearn">Learn</a>
+  </nav>
+
   <dialog class="login" id="login" aria-labelledby="loginTitle">
     <form id="loginForm">
       <h2 id="loginTitle">Log in</h2>
@@ -411,7 +442,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
     </form>
   </dialog>
 
-  <div class="layout">
+  <main id="learn" hidden></main>
+
+  <div class="layout" id="marks">
   <aside class="rail left" aria-label="Course overview">
     <div class="rcard crest"><div class="cmark"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="LG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b74ff"/><stop offset="1" stop-color="#12a17a"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#LG2)"/><path d="M12 33l8-9 7 5 9-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="33" r="3" fill="#fff"/><circle cx="20" cy="24" r="3" fill="#fff"/><circle cx="27" cy="29" r="3" fill="#fff"/><circle cx="36" cy="16" r="3.6" fill="#fff"/></svg></div><b>Master of Data Science</b><span>160 credit points · 4 sessions</span><div class="cline"><i></i><i></i><i></i><i></i></div></div>
     <div class="rcard"><h3><svg class="ic" data-ic="calendar"></svg>Sessions</h3><div class="navlist" id="railNav"></div></div>
@@ -510,6 +543,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script src="learn.js"></script>
 <script>
 // ===== Icons =====
 var ICONS = {
@@ -663,7 +697,7 @@ var state = null;          // { target, place:{unit:session}, marks:{key:{got,pl
 
 function key(u, i) { return u.id + ":" + i; }
 function freshState() {
-  var s = { v: 3, target: 85, place: {}, marks: {}, finals: {} };
+  var s = { v: 3, target: 85, place: {}, marks: {}, finals: {}, learned: {} };
   UNITS.forEach(function (u) {
     s.place[u.id] = u.home;
     s.finals[u.id] = null;
@@ -676,11 +710,18 @@ function freshState() {
   });
   return s;
 }
+function learnKeys() {
+  var keys = [];
+  Object.keys(LEARN).forEach(function (k) { LEARN[k].forEach(function (x, i) { keys.push(k + ":" + i); }); });
+  LIFE.forEach(function (g) { g.topics.forEach(function (x, i) { keys.push(g.id + ":" + i); }); });
+  return keys;
+}
 // Accept a stored state, keeping only fields that match the current course data.
 function mergeState(saved) {
   var s = freshState();
   if (!saved || typeof saved !== "object") return s;
   if (typeof saved.target === "number") s.target = saved.target;
+  if (saved.learned) learnKeys().forEach(function (k) { if (saved.learned[k] === true) s.learned[k] = true; });
   UNITS.forEach(function (u) {
     if (saved.place && SESSIONS.some(function (x) { return x.id === saved.place[u.id]; })) s.place[u.id] = saved.place[u.id];
     if (saved.finals && (saved.finals[u.id] === null || typeof saved.finals[u.id] === "number")) s.finals[u.id] = saved.finals[u.id];
@@ -755,7 +796,7 @@ function save() {
 }
 function replaceState(data) {
   var incoming = mergeState(data);
-  if (JSON.stringify(incoming) === JSON.stringify(state)) return;
+  if (JSON.stringify(incoming) === JSON.stringify(mergeState(state))) return;
   state = incoming;
   saveLocal();
   rebuild();
@@ -765,6 +806,7 @@ function fillGaps(mine, account) {
   var out = JSON.parse(JSON.stringify(mine));
   if (typeof account.target === "number") out.target = account.target;
   Object.assign(out.place, account.place);
+  Object.assign(out.learned, account.learned);
   Object.keys(account.finals || {}).forEach(function (k) { if (account.finals[k] != null) out.finals[k] = account.finals[k]; });
   Object.keys(account.marks || {}).forEach(function (k) {
     var a = account.marks[k], m = out.marks[k];
@@ -1517,7 +1559,95 @@ function renderRight() {
   });
 }
 
-function rebuild() { buildStepper(); buildTimeline(); update(); }
+// ===== Learn page =====
+var openLearn = null;
+function buildLearn() {
+  var page = document.getElementById("learn");
+  page.innerHTML = "";
+  page.appendChild(txt("h1", null, "Learn ahead"));
+  page.appendChild(txt("p", null, "Pick one subject, learn a topic before class and tick it off. Each topic has a small task that builds a job skill. Topics follow the 2026 unit guides, so check yours when it comes out."));
+  SESSIONS.forEach(function (s) {
+    var units = unitsIn(s.id).filter(function (u) { return LEARN[u.id] && !unitDone(u); });
+    if (!units.length) return;
+    page.appendChild(txt("h2", null, s.name));
+    units.forEach(function (u) { page.appendChild(buildSubject(u.id, u.name, UNIT_ICON[u.id], LEARN[u.id], u.tasks, s)); });
+  });
+  page.appendChild(txt("h2", null, "Life skills"));
+  page.appendChild(txt("p", null, "Useful at work and every day, whatever you study."));
+  LIFE.forEach(function (g) { page.appendChild(buildSubject(g.id, g.name, g.icon, g.topics, [], null)); });
+}
+function buildSubject(id, name, ic, topics, tasks, s) {
+  var card = el("details", "session"), sum = el("summary"), head = el("div", "lhead"), title = el("div"), count = el("div", "lcount"), bar = el("div", "lbar", "<i></i>");
+  card.name = "learn";
+  card.open = openLearn === id;
+  card.addEventListener("toggle", function () {
+    if (card.open) {
+      openLearn = id;
+      if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+    } else if (openLearn === id) openLearn = null;
+  });
+  title.appendChild(txt("h3", null, name));
+  title.appendChild(count);
+  head.appendChild(el("span", "ticon", icon(ic)));
+  head.appendChild(title);
+  head.insertAdjacentHTML("beforeend", icon("chevron"));
+  head.appendChild(bar);
+  sum.appendChild(head);
+  card.appendChild(sum);
+  function recount() {
+    var n = topics.filter(function (x, i) { return state.learned[id + ":" + i]; }).length;
+    count.textContent = (s ? id + " · " : "") + n + " of " + topics.length + (s ? " topics learned" : " done");
+    bar.firstChild.style.width = n / topics.length * 100 + "%";
+  }
+
+  var list = el("ul", "topics"), left = tasks.slice().sort(function (a, b) { return weekOf(a) - weekOf(b); });
+  // Each assessment sits after the topics taught by the week it is due.
+  function addTasks(beforeWeek) {
+    while (left.length && weekOf(left[0]) < beforeWeek) {
+      var t = left.shift(), due = dueOf(s, t), li = el("li", "ready", icon(t.t));
+      li.appendChild(txt("span", null, "Know everything above for: " + t.name + ", " + t.w + "%, " + (due.exam ? "exam period from about " : "due about ") + fmt(due.d)));
+      list.appendChild(li);
+    }
+  }
+  topics.forEach(function (x, i) {
+    addTasks(x[0]);
+    var k = id + ":" + i, li = el("li", "topic"), box = el("input"), lab = el("label"), more = el("div");
+    box.type = "checkbox"; box.id = "l-" + id + "-" + i; box.checked = !!state.learned[k];
+    box.addEventListener("change", function () {
+      if (box.checked) state.learned[k] = true; else delete state.learned[k];
+      recount(); save();
+    });
+    lab.htmlFor = box.id;
+    lab.textContent = x[1];
+    if (x[0]) lab.appendChild(txt("small", null, " · Week " + x[0]));
+    more.appendChild(txt("div", null, x[2]));
+    var job = el("div");
+    job.appendChild(txt("b", null, "Try it: "));
+    job.appendChild(document.createTextNode(x[3]));
+    more.appendChild(job);
+    var a = txt("a", null, x[4]);
+    a.href = x[5]; a.target = "_blank"; a.rel = "noopener";
+    more.appendChild(a);
+    li.appendChild(box); li.appendChild(lab); li.appendChild(more);
+    list.appendChild(li);
+  });
+  addTasks(Infinity);
+  var body = el("div", "sembody");
+  body.appendChild(list);
+  card.appendChild(body);
+  recount();
+  return card;
+}
+function showPage() {
+  var learn = location.hash === "#learn";
+  if (learn) buildLearn();   // picks up results and moved units
+  document.getElementById("learn").hidden = !learn;
+  document.getElementById("marks").hidden = learn;
+  document.getElementById(learn ? "tabLearn" : "tabMarks").setAttribute("aria-current", "page");
+  document.getElementById(learn ? "tabMarks" : "tabLearn").removeAttribute("aria-current");
+}
+
+function rebuild() { buildStepper(); buildTimeline(); update(); showPage(); }
 
 // ===== Wire up =====
 document.querySelectorAll("svg[data-ic]").forEach(function (s) {
@@ -1565,6 +1695,7 @@ document.getElementById("copy").addEventListener("click", function () {
     navigator.clipboard.writeText(lines.join("\n")).then(function () { toast("Summary copied."); }, function () { toast("Copying is blocked here."); });
   } catch (e) { toast("Copying is blocked here."); }
 });
+window.addEventListener("hashchange", function () { showPage(); window.scrollTo(0, 0); });
 connectAccount();
 </script>
 </body>
