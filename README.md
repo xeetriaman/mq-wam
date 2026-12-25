@@ -1,6 +1,6 @@
 # MQ Data Science WAM Planner
 
-A single-page planner for Macquarie University's Master of Data Science: enter unit marks, see the current WAM, and plan the marks needed for a target. The Learn tab has a short lesson for every topic in the remaining units (explanation, example, common mistake, check question, task), plus presentation, exam and life skills lessons. Logged-in people can ask a teacher chat about any lesson. Installable as an app (PWA). No build step.
+A single-page planner for Macquarie University's Master of Data Science: enter unit marks, see the current WAM, and plan the marks needed for a target. The Learn tab has a short lesson for every topic in the remaining units (explanation, example, common mistake, check question, task), shown one step at a time. Each subject is drawn as a line with a stop per lesson and assessment, and a quick review asks questions from finished lessons, plus presentation, exam and life skills lessons. Logged-in people can ask a teacher chat about any lesson. Installable as an app (PWA). No build step.
 
 Marks save in the browser. Log in and they sync to every device through Supabase (project `personal-apps`, table `wam_app_state`), where each person can read and change only their own plan.
 
