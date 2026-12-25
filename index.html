@@ -110,14 +110,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 
 /* Learn home */
 .lead { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
-.nextup { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; min-height: 300px; padding: 32px; border-radius: 28px; background: var(--c); color: #fff; text-decoration: none; }
+.nextup { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; min-height: 300px; padding: 32px; border-radius: 16px; background: var(--c); color: #fff; text-decoration: none; }
 .nextup > * { position: relative; }
 .nextup h1 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -.02em; max-width: 13ch; }
 .nextup p { margin-top: 12px; max-width: 34ch; font-size: 16px; }
 .nextup .ask { margin-top: auto; background: #fff; color: var(--ink); }
 .nextup .art { position: absolute; right: 20px; bottom: 16px; width: 46%; opacity: .85; }
 .extras { display: grid; gap: 16px; }
-.extras a, .extras button { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); color: var(--ink-2); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color .15s ease; }
+.extras a, .extras button { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink-2); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color .15s ease; }
 .extras a:hover, .extras button:hover { border-color: var(--ink-2); }
 .extras b { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--ink); }
 .extras svg.ic { width: 26px; height: 26px; color: var(--accent); }
@@ -125,7 +125,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .shelves button { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: inherit; font-weight: 600; cursor: pointer; }
 .shelves button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.line { display: grid; grid-template-columns: 38% minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); text-decoration: none; transition: border-color .15s ease; }
+.line { display: grid; grid-template-columns: 38% minmax(0, 1fr); border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); text-decoration: none; transition: border-color .15s ease; }
 .line:hover { border-color: var(--c); }
 .line .pic { display: grid; place-items: center; min-height: 168px; background: var(--c); color: #fff; }
 .line .art { width: 88%; transition: transform .4s cubic-bezier(.16, 1, .3, 1); }
@@ -148,9 +148,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border: 0; padding: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 .back svg.ic { transform: rotate(90deg); }
 .trip { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 8px; }
-.panel2 { position: sticky; top: 20px; overflow: hidden; display: flex; flex-direction: column; min-height: 420px; padding: 28px; border-radius: 28px; background: var(--c); color: #fff; }
+.panel2 { position: sticky; top: 20px; overflow: hidden; display: flex; flex-direction: column; min-height: 420px; padding: 28px; border-radius: 16px; background: var(--c); color: #fff; }
 .panel2 h1 { font-size: 32px; line-height: 1.1; letter-spacing: -.01em; }
 .panel2 p { margin-top: 10px; }
+.panel2 h2 { margin-top: 24px; font-size: 16px; }
+.panel2 ul { margin: 6px 0 24px; padding-left: 18px; }
+.panel2 li + li { margin-top: 4px; }
 .panel2 .art { margin-top: auto; width: 100%; opacity: .9; }
 .route { list-style: none; margin: 0; padding: 8px 0; }
 .route li { position: relative; display: flow-root; padding-left: 60px; }
@@ -158,19 +161,20 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .route li.done::before { background: var(--c); }
 .route li:first-child::before { top: 34px; }
 .route li:last-child::before { bottom: calc(100% - 34px); }
-.route a, .route .exam { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 16px; border-radius: 18px; color: var(--ink-2); text-decoration: none; }
+.route a, .route .exam { display: flex; align-items: center; gap: 8px 20px; padding: 16px; border-radius: 12px; color: var(--ink-2); text-decoration: none; }
+.route .info { flex: 1; min-width: 0; }
 .route a:hover { background: var(--surface); }
 .route h2 { font-size: 18px; color: var(--ink); }
 .route p { font-size: 14.5px; }
-.route .wk { grid-column: 2; grid-row: 1 / 3; font-size: 13px; white-space: nowrap; }
+.route .test .exam { padding-top: 14px; padding-bottom: 14px; }
+.route .meta { margin-top: 4px; font-size: 13px; }
 .route .stop { position: absolute; left: 6px; top: 18px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 4px solid color-mix(in srgb, var(--c) 45%, #fff); color: #fff; }
 .route .stop svg { width: 14px; height: 14px; stroke-width: 3; }
 .route .done .stop { background: var(--c); border-color: var(--c); }
 .route .now .stop { left: 1px; top: 15px; width: 38px; height: 38px; border: 8px solid var(--c); }
-.route .exam { grid-template-columns: minmax(0, 1fr); }
 .route .now a { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); margin: 6px 0; }
 .route .now .stop { top: 24px; }
-.route .now .wk { padding: 10px 18px; border-radius: 999px; background: var(--c); color: #fff; font-size: 14px; font-weight: 600; }
+.route .open { flex: none; padding: 10px 18px; border-radius: 999px; background: var(--c); color: #fff; font-size: 14px; font-weight: 600; }
 .route .test .stop { left: 0; top: 14px; width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--ink); }
 .route .test .stop svg { width: 20px; height: 20px; stroke-width: 1.8; }
 .route .test h2 { font-size: 16px; }
@@ -184,18 +188,24 @@ body.inlesson { overflow: hidden; }
 .play .cover p { margin-top: 14px; font-size: 16px; max-width: 36ch; }
 .play .cover .art { margin-top: auto; width: 100%; opacity: .9; }
 .play .cover .art.big { width: 140px !important; height: 140px; }
-.play .page { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.play .page { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
 .steps { display: flex; gap: 6px; padding: 18px 40px 0; }
-.steps button { flex: 1; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-.steps button::before { content: ""; display: block; height: 8px; border-radius: 999px; background: var(--soft); }
+.steps button { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.steps button::before { content: ""; display: block; height: 6px; margin-bottom: 8px; border-radius: 999px; background: var(--line); }
+.steps button[aria-current] { color: var(--ink); font-weight: 600; }
 .steps button.on::before { background: var(--c); }
 .read { overflow-y: auto; padding: 24px 40px; }
 .read > div { max-width: 640px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 16px; font-size: 18px; line-height: 1.65; color: var(--ink); }
 .read h2 { font-size: 26px; color: var(--ink); outline: none; }
 .read .idea p:first-of-type { font-family: var(--font-display); font-size: 24px; line-height: 1.35; font-weight: 500; }
+.read h2 small { float: right; margin-top: 8px; font-family: var(--font-body, inherit); font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.read .points > p { padding: 14px 0; border-top: 1px solid var(--line); }
+.read .points { gap: 0; border-bottom: 1px solid var(--line); }
+.read .note2 { display: grid; gap: 4px; margin-top: 8px; padding: 18px 20px; border-radius: 12px; background: var(--soft); }
+.read .answer { display: grid; gap: 10px; }
 .read .body { display: grid; gap: 14px; min-width: 0; }
 .read .body > * { min-width: 0; }
-.read .answer { padding: 18px 20px; border-radius: 18px; background: color-mix(in srgb, var(--c) 10%, #fff); }
+.read .answer { padding: 18px 20px; border-radius: 12px; background: color-mix(in srgb, var(--c) 10%, #fff); }
 .moves { display: flex; align-items: center; gap: 10px; padding: 14px 40px max(18px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .moves .grow { flex: 1; }
 .moves .go { background: var(--c); min-width: 132px; }
@@ -209,13 +219,13 @@ body.inlesson { overflow: hidden; }
   .lead, .trip, .lines { grid-template-columns: minmax(0, 1fr); }
   .lead, .extras, .lines { gap: 12px; }
   .extras { grid-template-columns: 1fr 1fr; }
-  .extras a, .extras button { padding: 16px; border-radius: 22px; font-size: 14px; }
+  .extras a, .extras button { padding: 16px; border-radius: 14px; font-size: 14px; }
   .extras b { font-size: 17px; }
   .nextup { min-height: 340px; padding: 24px; }
   .nextup .art { width: 48%; right: 10px; bottom: 14px; }
   .nextup .art.big { width: 84px !important; height: 84px; }
   .shelves { margin: 28px -16px 12px; padding: 3px 16px; }
-  .line { grid-template-columns: 112px minmax(0, 1fr); border-radius: 20px; }
+  .line { grid-template-columns: 112px minmax(0, 1fr); border-radius: 14px; }
   .line .pic { min-height: 124px; }
   .line .art.big { width: 52px !important; height: 52px; }
   .line .txt { padding: 14px 16px; gap: 10px; }
@@ -223,25 +233,32 @@ body.inlesson { overflow: hidden; }
   .trip { gap: 16px; }
   .panel2 { position: relative; top: 0; min-height: 0; padding: 22px; }
   .panel2 h1 { font-size: 26px; }
+  .panel2 ul { margin-bottom: 0; }
   .panel2 .art, .play .cover .art { display: none; }
   .route li { padding-left: 50px; }
   .route a, .route .exam { padding: 14px 10px; }
-  .route .now a { grid-template-columns: minmax(0, 1fr); }
-  .route .now .wk { grid-area: auto; justify-self: start; margin-top: 8px; }
+  .route .now a { flex-direction: column; align-items: flex-start; padding: 16px; }
   .play { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .play .cover { padding: max(8px, env(safe-area-inset-top)) 20px 18px; }
   .play .cover h1 { margin-top: 2px; font-size: 25px; }
   .play .cover p { display: none; }
   .steps { padding: 14px 20px 0; }
-  .steps button { height: 28px; }
+  .steps button { height: 28px; min-height: 0; font-size: 0; }
+  .steps button::before { margin: 0; }
   .read { padding: 8px 20px 24px; }
   .read > div { justify-content: flex-start; font-size: 17px; }
   .read h2 { font-size: 22px; }
+  .read h2 small { margin-top: 5px; }
   .read .idea p:first-of-type { font-size: 21px; }
   .moves { padding-left: 16px; padding-right: 16px; }
   .moves .go { min-width: 108px; }
   .moves .ask { padding: 0 18px; }
   .moves .wide { display: none; }
+}
+@media (max-width: 359px) {
+  .moves { gap: 4px; padding-left: 12px; padding-right: 12px; }
+  .moves .plain { padding: 0 6px; }
+  .moves .go { min-width: 84px; }
 }
 
 /* Teacher chat */
@@ -1845,23 +1862,30 @@ function drawLine(page, l) {
   function tests(beforeWeek, passed) {
     while (left.length && weekOf(left[0]) < beforeWeek) {
       var t = left.shift(), due = dueOf(l.s, t);
-      rows += '<li class="test' + (passed ? " done" : "") + '"><span class="stop">' + icon(t.t) + '</span><div class="exam"><h2>' + esc(t.name) + "</h2><p>" + t.w + "% of the unit, " +
-        (due.exam ? "exam period from about " : "due about ") + fmt(due.d) + "</p></div></li>";
+      rows += '<li class="test' + (passed ? " done" : "") + '"><span class="stop">' + icon(t.t) + '</span><div class="exam"><div class="info"><h2>' + esc(t.name) + "</h2><p>" + t.w + "% of the unit, " +
+        (due.exam ? "exam period from about " : "due about ") + fmt(due.d) + "</p></div></div></li>";
     }
   }
   l.topics.forEach(function (x, i) {
     tests(x.week || 0, now < 0 || i <= now);
-    rows += '<li class="' + (known(l, i) ? "done" : i === now ? "now" : "") + '"><span class="stop">' + (known(l, i) ? icon("check") : "") + '</span><a href="' + lessonLink(l, i) + '"><h2>' + esc(x.title) + "</h2><p>" + esc(x.know) + "</p>" +
-      (i === now ? '<span class="wk">' + (n ? "Continue" : "Start here") + "</span>" : x.week ? '<span class="wk">Week ' + x.week + "</span>" : "") + (known(l, i) ? '<span class="sr">Learned</span>' : "") + "</a></li>";
+    rows += '<li class="' + (known(l, i) ? "done" : i === now ? "now" : "") + '"><span class="stop">' + (known(l, i) ? icon("check") : "") + '</span><a href="' + lessonLink(l, i) + '"><div class="info"><h2>' + esc(x.title) + "</h2><p>" + esc(x.know) +
+      '</p><p class="meta">' + (x.week ? "Week " + x.week + ", about " : "About ") + minutes(x) + " min" + (known(l, i) ? ", done" : "") + "</p></div>" + (i === now ? '<span class="open">' + (n ? "Continue" : "Start") + "</span>" : "") + "</a></li>";
   });
   tests(Infinity, now < 0);
-  page.innerHTML = '<a class="back" href="#learn">' + icon("chevron") + 'All subjects</a><div class="trip" style="--c:' + l.c + '"><div class="panel2"><h1 tabindex="-1">' + esc(l.name) + "</h1><p>" + (l.s ? l.id + ", " + esc(l.s.name) : "") +
-    "</p><p>" + n + " of " + l.topics.length + " lessons done</p>" + art(l) + '</div><ol class="route">' + rows + "</ol></div>";
+  var about = ABOUT[l.id], total = l.topics.reduce(function (sum, x) { return sum + minutes(x); }, 0);
+  page.innerHTML = '<a class="back" href="#learn">' + icon("chevron") + 'All subjects</a><div class="trip" style="--c:' + l.c + '"><div class="panel2"><h1 tabindex="-1">' + esc(l.name) + "</h1>" + (l.s ? "<p>" + l.id + ", " + esc(l.s.name) + "</p>" : "") +
+    "<p>" + esc(about.text) + "</p><h2>After this you can</h2><ul>" + about.can.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul><p>" + n + " of " + l.topics.length + " lessons done. About " + (total < 90 ? total + " minutes" : Math.round(total / 60) + " hours") + " in total.</p>" + art(l) +
+    '</div><ol class="route">' + rows + "</ol></div>";
 }
 
+// Reading time at an easy pace, plus time to work through the questions.
+function minutes(x) {
+  var words = [x.explain, x.points.join(" "), x.example, x.mistake, x.answer, x.solution || "", x.task].join(" ").split(/\s+/).length;
+  return Math.round(words / 130) + (x.practice ? 6 : 2);
+}
 // Breaks a paragraph into short ones, and gives long code its own block.
 function airy(text, per) {
-  var parts = text.replace(/([.!?]["”)]?) +(?=[A-Z])/g, "$1\u0002").split("\u0002"), out = [], open = "";
+  var parts = text.replace(/([.!?]["”)]?) +(?=[A-Z(])/g, "$1\u0002").split("\u0002"), out = [], open = "";
   parts.forEach(function (p) {   // never split inside code
     open += (open ? " " : "") + p;
     if ((open.match(/`/g) || []).length % 2 === 0) { out.push(open); open = ""; }
@@ -1869,30 +1893,40 @@ function airy(text, per) {
   if (open) out.push(open);
   var paras = [out.shift()];
   while (out.length) paras.push(out.splice(0, per).join(" "));
-  return rich(paras.join("\n").replace(/`([^`\n]+)`[.,]? ?/g, function (m, c) { return c.length < 44 ? m : "\n```\n" + c.replace(/ (\|>|\+) (?=[a-z_]+\()/g, " $1\n  ") + "\n```\n"; }));
+  return rich(paras.join("\n").replace(/`([^`\n]+)`[.,]? ?/g, function (m, c) { return c.length < 44 ? m : "\n```\n" + c.replace(/ (\|>|\+) (?=[a-z_]+\()/g, " $1\n  ").replace(/ (?=(FROM|WHERE|GROUP BY|ORDER BY|LIMIT|RETURN) )/g, "\n") + "\n```\n"; }));
 }
-var STEPS = ["The idea", "See it work", "Watch out", "Check yourself", "Try it"];
+function lessonSteps(x) {
+  var steps = [
+    { h: "Concept", b: airy(x.explain, 2), cls: " idea" },
+    { h: "Key details", b: x.points.map(rich).join(""), cls: " points" },
+    { h: "Worked example", b: airy(x.example, 1) + '<div class="note2"><b>Common mistake</b>' + rich(x.mistake) + "</div>" },
+    { h: "Quick check", b: airy(x.ask, 2), a: airy(x.answer, 1) }
+  ];
+  if (x.practice) steps.push({ h: "Practice problem", b: airy(x.practice, 2), a: airy(x.solution, 1) });
+  steps.push({ h: "Apply it", b: rich(x.task) });
+  return steps;
+}
 function drawLesson(page, l, i) {
-  var x = l.topics[i], k = l.id + ":" + i;
+  var x = l.topics[i], k = l.id + ":" + i, steps = lessonSteps(x);
   if (play.k !== k) play = { k: k, step: 0, shown: false };
-  var step = play.step, done = step === STEPS.length, after = firstOpen(l), n = doneCount(l);
-  var body = [airy(x.explain, 2), airy(x.example, 1), airy(x.mistake, 2), rich(x.ask) + (play.shown ? '<div class="answer">' + rich(x.answer) + "</div>" : ""), rich(x.task)][step];
-  var read = done
-    ? '<span class="arrive">' + icon("check") + '</span><h2 tabindex="-1">' + (after < 0 ? "You've finished the whole line" : "Lesson done") + "</h2><div class=\"body\"><p>" + n + " of " + l.topics.length + " lessons in " + esc(l.name) + "." +
-      (after < 0 ? "" : " Next stop: " + esc(l.topics[after].title) + ".") + "</p></div>"
-    : '<h2 tabindex="-1">' + STEPS[step] + '</h2><div class="body' + (step === 0 ? " idea" : "") + '">' + body + "</div>";
-  var moves = done
-    ? '<a class="ask quiet" href="#learn/' + l.id + '">See the line</a><span class="grow"></span>' + (after < 0 ? '<a class="ask go" href="#learn">All subjects</a>' : '<a class="ask go" href="' + lessonLink(l, after) + '">Next lesson</a>')
+  var step = play.step, st = steps[step], after = firstOpen(l), n = doneCount(l), hidden = st && st.a && !play.shown;
+  var read = !st
+    ? '<span class="arrive">' + icon("check") + '</span><h2 tabindex="-1">' + (after < 0 ? "Subject complete" : "Lesson complete") + '</h2><div class="body"><p>' + n + " of " + l.topics.length + " lessons done in " + esc(l.name) + "." +
+      (after < 0 ? "" : " Next lesson: " + esc(l.topics[after].title) + ".") + "</p></div>"
+    : '<h2 tabindex="-1">' + st.h + "<small>" + (step + 1) + " of " + steps.length + '</small></h2><div class="body' + (st.cls || "") + '">' + st.b +
+      (st.a ? hidden ? "<p>Work it out on paper first, then compare.</p>" : '<div class="answer"><b>Answer</b>' + st.a + "</div>" : "") + "</div>";
+  var moves = !st
+    ? '<a class="ask quiet" href="#learn/' + l.id + '">Overview</a><span class="grow"></span>' + (after < 0 ? '<a class="ask go" href="#learn">All subjects</a>' : '<a class="ask go" href="' + lessonLink(l, after) + '">Next lesson</a>')
     : '<button type="button" class="ask quiet" data-ask aria-label="Ask the teacher">Ask<span class="wide">the teacher</span></button><span class="grow"></span>' +
-      (step === 0 ? '<button type="button" class="plain" data-know>' + (known(l, i) ? "Mark as not done" : "I know this") + "</button>" : '<button type="button" class="plain" data-go="' + (step === 3 && play.shown ? 0 : step - 1) + '">' + (step === 3 && play.shown ? "Read again" : "Back") + "</button>") +
-      (step === 3 && !play.shown ? '<button type="button" class="ask go" data-show>Show answer</button>' : '<button type="button" class="ask go" data-go="' + (step + 1) + '">' + (step === 3 ? "I got it" : step === 4 ? "Finish" : "Next") + "</button>");
+      (step ? '<button type="button" class="plain" data-go="' + (step - 1) + '">Back</button>' : '<button type="button" class="plain" data-know>' + (known(l, i) ? "Mark as not done" : "Mark as done") + "</button>") +
+      (hidden ? '<button type="button" class="ask go" data-show>Show answer</button>' : '<button type="button" class="ask go" data-go="' + (step + 1) + '">' + (step === steps.length - 1 ? "Finish" : "Next") + "</button>");
   page.innerHTML = '<div class="play" style="--c:' + l.c + '"><div class="cover"><a class="back" href="#learn/' + l.id + '">' + icon("chevron") + esc(l.name) + '</a><h1 tabindex="-1">' + esc(x.title) + "</h1><p>" + esc(x.know) + "</p>" + art(l) + '</div><div class="page"><div class="steps">' +
-    STEPS.map(function (h, j) { return '<button type="button" data-go="' + j + '" aria-label="' + h + '"' + (j === step ? ' aria-current="step"' : "") + (j <= step ? ' class="on"' : "") + "></button>"; }).join("") +
+    steps.map(function (p, j) { return '<button type="button" data-go="' + j + '" aria-label="' + p.h + '"' + (j === step ? ' aria-current="step"' : "") + (j <= step ? ' class="on"' : "") + ">" + p.h + "</button>"; }).join("") +
     '</div><div class="read"><div>' + read + '</div></div><div class="moves">' + moves + "</div></div></div>";
   function go(to) {
     play.step = to;
     play.shown = false;
-    if (to === STEPS.length) setLearned(l, i, true);
+    if (to === steps.length) setLearned(l, i, true);
     drawLesson(page, l, i);
     page.querySelector(".read h2").focus({ preventScroll: true });
   }
@@ -1948,7 +1982,8 @@ function rich(text) {
   var safe = text.replace(/\u0001/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/```[^\n`]*\n([\s\S]*?)```/g, function (m, c) { return "\n\n" + keep("<pre><code>" + c.replace(/\n$/, "") + "</code></pre>") + "\n\n"; })
     .replace(/`([^`\n]+)`/g, function (m, c) { return keep("<code>" + c + "</code>"); })
-    .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+    .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
+    .replace(/ ([=≈≥≤]) (?=\S)/g, " $1\u00a0");   // keep a sign with its value
   var html = "", list = false;
   safe.split(/\n+/).forEach(function (line) {
     if (!line.trim()) return;
@@ -1972,7 +2007,7 @@ function openTeacher(id, name, x) {
   var k = id + ":" + (x ? x.title : "");
   chat = chats[k] = chats[k] || {
     subject: name, topic: x ? x.title : "", messages: [], busy: false,
-    lesson: x ? [x.know, x.explain, "Example: " + x.example, "Common mistake: " + x.mistake, "Check question: " + x.ask, "Answer: " + x.answer].join("\n") : ""
+    lesson: x ? [x.know, x.explain, x.points.join(" "), "Example: " + x.example, "Common mistake: " + x.mistake, "Check question: " + x.ask, "Answer: " + x.answer].join("\n") : ""
   };
   $("teacherTopic").textContent = x ? name + ": " + x.title : "Any subject, assignment or skill";
   $("chips").innerHTML = "";
