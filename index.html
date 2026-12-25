@@ -156,14 +156,14 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .panel2 li + li { margin-top: 4px; }
 .panel2 .art { margin-top: auto; width: 100%; opacity: .9; }
 .route { list-style: none; margin: 0; padding: 8px 0; }
-.route li { position: relative; display: flow-root; padding-left: 60px; }
-.route li::before { content: ""; position: absolute; left: 17px; top: 0; bottom: 0; width: 6px; background: color-mix(in srgb, var(--c) 22%, #fff); }
-.route li.done::before { background: var(--c); }
-.route li:first-child::before { top: 34px; }
-.route li:last-child::before { bottom: calc(100% - 34px); }
-.route a, .route .exam { display: flex; align-items: center; gap: 8px 20px; padding: 16px; border-radius: 12px; color: var(--ink-2); text-decoration: none; }
+.route > li { position: relative; display: flow-root; padding-left: 60px; }
+.route > li::before { content: ""; position: absolute; left: 17px; top: 0; bottom: 0; width: 6px; background: color-mix(in srgb, var(--c) 22%, #fff); }
+.route > li.done::before { background: var(--c); }
+.route > li:first-child::before { top: 34px; }
+.route > li:last-child::before { bottom: calc(100% - 34px); }
+.route > li > a, .route .exam { display: flex; align-items: center; gap: 8px 20px; padding: 16px; border-radius: 12px; color: var(--ink-2); text-decoration: none; }
 .route .info { flex: 1; min-width: 0; }
-.route a:hover { background: var(--surface); }
+.route > li > a:hover { background: var(--surface); }
 .route h2 { font-size: 18px; color: var(--ink); }
 .route p { font-size: 14.5px; }
 .route .test .exam { padding-top: 14px; padding-bottom: 14px; }
@@ -172,7 +172,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .route .stop svg { width: 14px; height: 14px; stroke-width: 3; }
 .route .done .stop { background: var(--c); border-color: var(--c); }
 .route .now .stop { left: 1px; top: 15px; width: 38px; height: 38px; border: 8px solid var(--c); }
-.route .now a { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); margin: 6px 0; }
+.route > .now > a { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); margin: 6px 0; }
 .route .now .stop { top: 24px; }
 .route .open { flex: none; padding: 10px 18px; border-radius: 999px; background: var(--c); color: #fff; font-size: 14px; font-weight: 600; }
 .route .test .stop { left: 0; top: 14px; width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--ink); }
@@ -235,9 +235,9 @@ body.inlesson { overflow: hidden; }
   .panel2 h1 { font-size: 26px; }
   .panel2 ul { margin-bottom: 0; }
   .panel2 .art, .play .cover .art { display: none; }
-  .route li { padding-left: 50px; }
-  .route a, .route .exam { padding: 14px 10px; }
-  .route .now a { flex-direction: column; align-items: flex-start; padding: 16px; }
+  .route > li { padding-left: 50px; }
+  .route > li > a, .route .exam { padding: 14px 10px; }
+  .route > .now > a { flex-direction: column; align-items: flex-start; padding: 16px; }
   .play { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .play .cover { padding: max(8px, env(safe-area-inset-top)) 20px 18px; }
   .play .cover h1 { margin-top: 2px; font-size: 25px; }
@@ -259,6 +259,59 @@ body.inlesson { overflow: hidden; }
   .moves { gap: 4px; padding-left: 12px; padding-right: 12px; }
   .moves .plain { padding: 0 6px; }
   .moves .go { min-width: 84px; }
+}
+
+/* Course page */
+#course { max-width: 1120px; margin: 0 auto; color: var(--ink-2); scroll-margin-top: 200px; font-variant-numeric: tabular-nums; }
+#course h1:focus { outline: none; }
+:where(#course) p { margin: 0; max-width: 65ch; }
+#course :is(a, button, input, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.chead { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
+.cpanel { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; border-radius: 16px; background: #1f4e9e; color: #fff; }
+.cpanel h1 { font-size: 22px; line-height: 1.25; }
+.cpanel .big2 { margin-top: auto; font-family: var(--font-display); font-size: clamp(32px, 4.6vw, 50px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
+.cbar { width: 100%; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .25); overflow: hidden; }
+.cbar i { display: block; height: 100%; border-radius: 999px; background: #fff; }
+.cset { display: grid; gap: 12px; align-content: start; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); min-width: 0; }
+.cset h2 { font-size: 18px; color: var(--ink); }
+.cset > label { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; font-weight: 600; color: var(--ink); }
+.cset input[type="date"] { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; }
+.cset fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cset legend { padding: 0; font-weight: 600; color: var(--ink); }
+.cset fieldset label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; min-height: 44px; cursor: pointer; }
+.cset fieldset b { display: block; color: var(--ink); }
+.cset input[type="radio"], .todo input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #1f4e9e; cursor: pointer; }
+.cset .bad { color: #b42318; }
+.cset .bad:empty { display: none; }
+#course .heavy { display: flex; gap: 12px; max-width: none; margin-top: 16px; padding: 16px 20px; border-radius: 12px; background: #fdf5e2; color: var(--ink); }
+.heavy svg.ic { flex: none; width: 22px; height: 22px; }
+.today2 { margin-top: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.today2 > h2, .ctitle { font-size: 22px; color: var(--ink); }
+.ctitle { margin: 36px 0 8px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; margin-top: 12px; }
+#course h3 { font-size: 15px; color: var(--ink); }
+.two .ask { margin-top: 12px; }
+.todo { list-style: none; margin: 4px 0 0; padding: 0; }
+.todo li { display: flex; gap: 14px; align-items: center; border-top: 1px solid var(--line); }
+.todo li:first-child { border-top: 0; }
+.todo label, .todo a { flex: 1; min-width: 0; padding: 10px 0; color: var(--ink-2); text-decoration: none; cursor: pointer; }
+.todo a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.todo b { display: block; font-weight: 600; color: var(--ink); }
+.todo small { display: block; font-size: 13px; }
+.mark { flex: none; display: grid; place-items: center; width: 22px; color: #1f4e9e; }
+.mark svg.ic { width: 20px; height: 20px; }
+.route summary { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; cursor: pointer; list-style: none; }
+.route summary::-webkit-details-marker { display: none; }
+.route summary svg.ic { flex: none; width: 20px; height: 20px; color: var(--ink-2); transition: transform .2s ease; }
+.route details[open] summary svg.ic { transform: rotate(180deg); }
+.route details[open] { margin: 6px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.cbody { display: grid; gap: 14px; padding: 0 16px 20px; }
+#course .foot { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 860px) {
+  .chead, .two { grid-template-columns: minmax(0, 1fr); }
+  .chead { gap: 12px; }
+  .cpanel { padding: 22px; min-height: 280px; }
+  .cset, .today2 { padding: 20px; }
 }
 
 /* Teacher chat */
@@ -598,6 +651,7 @@ body.inlesson { overflow: hidden; }
   <nav class="tabs" aria-label="Pages">
     <a href="#" id="tabMarks">Marks</a>
     <a href="#learn" id="tabLearn">Learn</a>
+    <a href="#course" id="tabCourse">IBM course</a>
   </nav>
 
   <dialog class="login" id="login" aria-labelledby="loginTitle">
@@ -630,6 +684,8 @@ body.inlesson { overflow: hidden; }
   </dialog>
 
   <main id="learn" hidden></main>
+
+  <main id="course" hidden></main>
 
   <div class="layout" id="marks">
   <aside class="rail left" aria-label="Course overview">
@@ -884,7 +940,7 @@ var state = null;          // { target, place:{unit:session}, marks:{key:{got,pl
 
 function key(u, i) { return u.id + ":" + i; }
 function freshState() {
-  var s = { v: 3, target: 85, place: {}, marks: {}, finals: {}, learned: {} };
+  var s = { v: 3, target: 85, place: {}, marks: {}, finals: {}, learned: {}, course: { start: "2027-01-01", end: "2027-02-01", fast: true } };
   UNITS.forEach(function (u) {
     s.place[u.id] = u.home;
     s.finals[u.id] = null;
@@ -900,8 +956,15 @@ function freshState() {
 function learnKeys() {
   var keys = [];
   Object.keys(LEARN).forEach(function (k) { LEARN[k].forEach(function (x, i) { keys.push(k + ":" + i); }); });
-  PREP.concat(LIFE).forEach(function (g) { g.topics.forEach(function (x, i) { keys.push(g.id + ":" + i); }); });
+  PREP.concat(LIFE, EXTRA).forEach(function (g) { g.topics.forEach(function (x, i) { keys.push(g.id + ":" + i); }); });
+  COURSE.forEach(function (c, i) { c.modules.forEach(function (m, j) { keys.push("course:" + i + ":" + j); }); });
   return keys;
+}
+// Course dates must be real days, in order, and no more than a year apart.
+function goodCourse(c) {
+  if (!c || !/^\d{4}-\d\d-\d\d$/.test(c.start) || !/^\d{4}-\d\d-\d\d$/.test(c.end)) return false;
+  var days = (new Date(c.end + "T00:00:00") - new Date(c.start + "T00:00:00")) / 864e5;
+  return days > 0 && days < 367;
 }
 // Accept a stored state, keeping only fields that match the current course data.
 function mergeState(saved) {
@@ -909,6 +972,14 @@ function mergeState(saved) {
   if (!saved || typeof saved !== "object") return s;
   if (typeof saved.target === "number") s.target = saved.target;
   if (saved.learned) learnKeys().forEach(function (k) { if (saved.learned[k] === true) s.learned[k] = true; });
+  if (goodCourse(saved.course)) {
+    s.course = { start: saved.course.start, end: saved.course.end, fast: saved.course.fast !== false };
+    var t = saved.course.today, ok = learnKeys();
+    if (t && /^\d{4}-\d\d-\d\d$/.test(t.day) && Array.isArray(t.keys)) {
+      t = { day: t.day, keys: t.keys.filter(function (k) { return /^course:/.test(k) && ok.indexOf(k) > -1; }) };
+      if (t.keys.length) s.course.today = t;
+    }
+  }
   UNITS.forEach(function (u) {
     if (saved.place && SESSIONS.some(function (x) { return x.id === saved.place[u.id]; })) s.place[u.id] = saved.place[u.id];
     if (saved.finals && (saved.finals[u.id] === null || typeof saved.finals[u.id] === "number")) s.finals[u.id] = saved.finals[u.id];
@@ -994,6 +1065,7 @@ function fillGaps(mine, account) {
   if (typeof account.target === "number") out.target = account.target;
   Object.assign(out.place, account.place);
   Object.assign(out.learned, account.learned);
+  if (account.course) out.course = account.course;
   Object.keys(account.finals || {}).forEach(function (k) { if (account.finals[k] != null) out.finals[k] = account.finals[k]; });
   Object.keys(account.marks || {}).forEach(function (k) {
     var a = account.marks[k], m = out.marks[k];
@@ -1750,7 +1822,7 @@ function renderRight() {
 // ===== Learn page =====
 // Addresses: #learn (all lines), #learn/STAT6191 (one line), #learn/STAT6191/3 (one lesson), #learn/review.
 var LINE_COLOUR = {
-  STAT6191: "#3448d6", COMP6179: "#0a7a5c", COMP6210: "#b8431a", COMP6770: "#7b3fc4", COMP8107: "#0b6f9c", COMP8210: "#a83267",
+  ibm: "#1f4e9e", STAT6191: "#3448d6", COMP6179: "#0a7a5c", COMP6210: "#b8431a", COMP6770: "#7b3fc4", COMP8107: "#0b6f9c", COMP8210: "#a83267",
   COMP8240: "#4a6b12", COMP8770: "#5a45b8", COMP8230: "#0a7480", STAT8150: "#9a3d8f", COMP8851: "#2b3a63",
   present: "#b8431a", talks: "#3448d6", marks: "#0a7a5c", talk: "#0b6f9c", jobs: "#7b3fc4", money: "#0a7a5c", work: "#a83267", study: "#b8431a"
 };
@@ -1784,7 +1856,7 @@ function shelves() {
     if (units.length) list.push({ name: s.name, s: s, lines: units.map(function (u) { return line(u.id, u.name, UNIT_ICON[u.id], LEARN[u.id], s, u.tasks); }) });
   });
   function group(g) { return line(g.id, g.name, g.icon, g.topics); }
-  list.push({ name: "Presentations and exams", lines: PREP.map(group) }, { name: "Life skills", lines: LIFE.map(group) });
+  list.push({ name: "Presentations and exams", lines: PREP.map(group) }, { name: "Life skills", lines: LIFE.map(group) }, { name: "IBM course extras", lines: [group(EXTRA)] });
   return list;
 }
 function known(l, i) { return !!state.learned[l.id + ":" + i]; }
@@ -2056,14 +2128,140 @@ function askTeacher(text) {
     drawChat(err.message);
   });
 }
+// ===== Course page: the IBM certificate =====
+var COURSE_NAME = "IBM Data Science Professional Certificate", openCourse = null, dayList = null;
+function isoDay(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function dayOf(iso) { return new Date(iso + "T00:00:00"); }
+function plusDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function daysBetween(a, b) { return Math.round((b - a) / 864e5); }
+function shortDay(d) { return d.getDate() + " " + MON[d.getMonth()]; }
+function howLong(h) {
+  var m = Math.max(5, Math.round(h * 12) * 5);
+  return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + m % 60 + " min" : "");
+}
+// Spreads the hours still to do evenly over the days left, so the plan always ends on the finish date.
+function coursePlan(settings, learned, now) {
+  var start = dayOf(settings.start), end = dayOf(settings.end), from = now > start ? now : start, p = { total: 0, done: 0, list: [] };
+  COURSE.forEach(function (c, i) {
+    c.modules.forEach(function (m, j) {
+      var x = { c: i, j: j, k: "course:" + i + ":" + j, name: m[0], h: settings.fast ? m[2] : m[1], optional: !!m[3], done: !!learned["course:" + i + ":" + j] };
+      p.list.push(x);
+      if (x.optional) return;
+      p.total += x.h;
+      if (x.done) p.done += x.h;
+    });
+  });
+  p.start = start; p.end = end;
+  p.days = Math.max(0, daysBetween(from, end) + 1);
+  p.left = p.total - p.done;
+  p.perDay = p.days ? p.left / p.days : 0;
+  var used = 0;
+  p.list.forEach(function (x) {
+    if (x.optional || x.done || !p.days) return;
+    x.from = Math.floor(used / p.perDay + 1e-6);
+    used += x.h;
+    x.to = Math.min(p.days - 1, Math.ceil(used / p.perDay - 1e-6) - 1);
+    x.by = plusDays(from, x.to);
+  });
+  // Where an even pace from the start would be by the end of yesterday.
+  var span = daysBetween(start, end) + 1, gone = Math.min(span, Math.max(0, daysBetween(start, now)));
+  p.day = daysBetween(start, now) + 1;
+  p.span = span;
+  p.ahead = p.done - p.total * gone / span;
+  return p;
+}
+function buildCourse() {
+  var page = $("course"), set = state.course, p = coursePlan(set, state.learned, today()), all = shelves(), early = p.day < 1, over = !p.days && p.left > 0, html;
+  function lesson(k) {   // a lesson key such as "COMP8107:1", if it's on the Learn page
+    var a = k.split(":"), found = null;
+    all.forEach(function (sh) { sh.lines.forEach(function (l) { if (l.id === a[0]) found = { l: l, i: +a[1], x: l.topics[+a[1]] }; }); });
+    return found;
+  }
+  function extras(i) { return ["ibm:" + i].concat(COURSE[i].more).map(lesson).filter(Boolean); }
+  function moduleRow(x, where) {
+    var id = where + "-" + x.c + "-" + x.j;
+    return '<li><input type="checkbox" id="' + id + '" data-k="' + x.k + '"' + (x.done ? " checked" : "") + '><label for="' + id + '"><b>' + esc(x.name) + "</b><small>" +
+      (where === "t" ? esc(COURSE[x.c].name) + ", " : "") + (x.optional ? "optional" : "about " + howLong(x.h) + (x.by && !x.done && where === "m" ? ", by " + shortDay(x.by) : "")) + "</small></label></li>";
+  }
+  function extraRow(e) {
+    var ok = known(e.l, e.i);
+    return '<li><span class="mark' + (ok ? " on" : "") + '">' + (ok ? icon("check") : icon("book")) + '</span><a href="' + lessonLink(e.l, e.i) + '"><b>' + esc(e.x.title) + "</b><small>" + esc(e.l.name) + ", about " + minutes(e.x) + " min" + (ok ? ", done" : "") + "</small></a></li>";
+  }
+  var status = !p.left ? "Certificate complete" : over ? "The finish date has passed" : early ? (p.day === 0 ? "Starts tomorrow" : "Starts in " + (1 - p.day) + " days") : "Day " + p.day + " of " + p.span;
+  var slip = Math.abs(p.ahead) < .5 ? "You're on pace." : p.ahead > 0 ? "You're " + howLong(p.ahead) + " ahead of an even pace." : "You're " + howLong(-p.ahead) + " behind an even pace. The plan below has spread it over the days left.";
+  html = '<div class="chead"><div class="cpanel"><h1 tabindex="-1">' + COURSE_NAME + '</h1><p class="big2">' + status + "</p><p>" +
+    (!p.left ? "Well done. Add it to your resume and LinkedIn, with your capstone beside it." : over ? "Choose a new finish date to rebuild the plan." : "<b>" + howLong(p.perDay) + " a day</b> to finish by " + fmt(p.end) + ". " + (early ? "" : slip)) +
+    '</p><div class="cbar" role="img" aria-label="' + Math.round(100 * p.done / p.total) + '% done"><i style="width:' + 100 * p.done / p.total + '%"></i></div><p>' + Math.round(100 * p.done / p.total) + "% done, about " + Math.round(p.left) + " of " + Math.round(p.total) + " hours left</p></div>" +
+    '<form class="cset"><h2>Your plan</h2><label>Start<input type="date" name="start" required value="' + set.start + '"></label><label>Finish<input type="date" name="end" required value="' + set.end + '"></label>' +
+    '<fieldset><legend>Pace</legend><label><input type="radio" name="fast" value="1"' + (set.fast ? " checked" : "") + '><span><b>Fast</b>Skip videos you already know, do every graded task</span></label><label><input type="radio" name="fast" value="0"' + (set.fast ? "" : " checked") + '><span><b>Full</b>Everything, at Coursera\'s stated hours</span></label></fieldset><p class="bad" role="alert"></p></form></div>';
+  if (p.left && p.perDay > 2) {
+    var twoDays = Math.ceil(p.left / 2), from = early ? p.start : today();
+    html += '<p class="heavy">' + icon("clock") + "<span><b>This is a heavy plan.</b> At 2 hours a day you'd finish around " + fmt(plusDays(from, twoDays - 1)) + ". To make the earlier date, use days off for longer sessions.</span></p>";
+  }
+  if (p.left && !over) {
+    // Today's list stays the same all day, so ticking one task doesn't pull in tomorrow's.
+    var key = isoDay(early ? p.start : today()), saved = set.today, extra = null;
+    if (!dayList || dayList.day !== key || dayList.plan !== set.start + set.end + set.fast)
+      dayList = saved && saved.day === key ? { day: key, keys: saved.keys } : { day: key, keys: p.list.filter(function (x) { return x.from === 0; }).map(function (x) { return x.k; }) };
+    dayList.plan = set.start + set.end + set.fast;
+    var now = p.list.filter(function (x) { return dayList.keys.indexOf(x.k) > -1; }), allDone = now.every(function (x) { return x.done; });
+    for (var i = now[0].c; i < COURSE.length && !extra; i++) extra = extras(i).filter(function (e) { return !known(e.l, e.i); })[0];
+    html += '<section class="today2"><h2>' + (early ? "Day 1, " + shortDay(p.start) : "Today") + '</h2><div class="two"><div><h3>' + (allDone ? "Course work done for " + (early ? "day 1" : "today") : "Course work") + '</h3><ul class="todo">' + now.map(function (x) { return moduleRow(x, "t"); }).join("") + "</ul></div><div><h3>Learn extra</h3>" +
+      (extra ? '<ul class="todo">' + extraRow(extra) + "</ul>" : "<p>All the extra lessons are done.</p>") + '<button type="button" class="ask quiet" data-ask>Ask the teacher</button></div></div></section>';
+  }
+  var current = p.list.filter(function (x) { return !x.optional && !x.done; })[0];
+  if (openCourse === null) openCourse = current ? current.c : -1;
+  html += '<h2 class="ctitle">All 12 courses</h2><ol class="route" style="--c:' + LINE_COLOUR.ibm + '">' + COURSE.map(function (c, i) {
+    var mods = p.list.filter(function (x) { return x.c === i; }), need = mods.filter(function (x) { return !x.optional; }), left = need.filter(function (x) { return !x.done; }), h = need.reduce(function (n, x) { return n + x.h; }, 0);
+    var isNow = current && current.c === i;
+    return '<li class="' + (!left.length ? "done" : isNow ? "now" : "") + '"><span class="stop">' + (left.length ? "" : icon("check")) + '</span><details data-c="' + i + '"' + (openCourse === i ? " open" : "") + '><summary><div class="info"><h2>' + (i + 1) + ". " + esc(c.name) + '</h2><p class="meta">' +
+      (need.length - left.length) + " of " + need.length + " modules, about " + howLong(h) + (left.length && left[left.length - 1].by ? ", finish by " + shortDay(left[left.length - 1].by) : "") + "</p></div>" + icon("chevron") + '</summary><div class="cbody"><ul class="todo">' + mods.map(function (x) { return moduleRow(x, "m"); }).join("") + "</ul>" +
+      (c.overlap ? '<p><b>You can move faster here.</b> It overlaps with ' + esc(c.overlap) + ".</p>" : "") + "<p><b>Keep for your portfolio:</b> " + esc(c.build) + '.</p><h3>Learn extra</h3><ul class="todo">' + extras(i).map(extraRow).join("") + "</ul></div></details></li>";
+  }).join("") + '</ol><p class="foot">Module names and full hours are from the Coursera pages as of October 2026. Fast hours are an estimate, so adjust the dates if you need more time. This planner isn\'t linked to your Coursera account, so tick modules here yourself.</p>';
+  page.innerHTML = html;
+
+  page.querySelectorAll("[data-k]").forEach(function (box) {
+    box.addEventListener("change", function () {
+      if (box.checked) state.learned[box.dataset.k] = true; else delete state.learned[box.dataset.k];
+      if (dayList) state.course.today = { day: dayList.day, keys: dayList.keys };
+      save();
+      var id = box.id;
+      buildCourse();
+      var again = document.getElementById(id);
+      if (again) again.focus({ preventScroll: true });
+    });
+  });
+  page.querySelectorAll("details").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      var i = +d.dataset.c;
+      if (d.open) {
+        openCourse = i;
+        page.querySelectorAll("details[open]").forEach(function (o) { if (o !== d) o.open = false; });
+      } else if (openCourse === i) openCourse = -1;
+    });
+  });
+  var form = page.querySelector(".cset");
+  form.addEventListener("change", function (e) {
+    var next = { start: form.start.value, end: form.end.value, fast: form.fast.value === "1" };
+    if (!goodCourse(next)) { form.querySelector(".bad").textContent = "The finish date must be after the start date, within a year."; return; }
+    state.course = next;
+    save();
+    var name = e.target.name, value = e.target.value;
+    buildCourse();
+    [].forEach.call(page.querySelector(".cset").elements, function (el) { if (el.name === name && (el.type !== "radio" || el.value === value)) el.focus({ preventScroll: true }); });
+  });
+  on(page, "[data-ask]", function () { openTeacher("ibm", COURSE_NAME, null); });
+}
+
 function showPage() {
-  var learn = /^#learn(\/|$)/.test(location.hash);
-  if (learn) buildLearn();   // picks up results and moved units
+  var tab = (location.hash.match(/^#(learn|course)(\/|$)/) || [])[1] || "marks";
+  if (tab === "learn") buildLearn();   // picks up results and moved units
   else document.body.classList.remove("inlesson");
-  document.getElementById("learn").hidden = !learn;
-  document.getElementById("marks").hidden = learn;
-  document.getElementById(learn ? "tabLearn" : "tabMarks").setAttribute("aria-current", "page");
-  document.getElementById(learn ? "tabMarks" : "tabLearn").removeAttribute("aria-current");
+  if (tab === "course") buildCourse();
+  [["marks", "tabMarks"], ["learn", "tabLearn"], ["course", "tabCourse"]].forEach(function (t) {
+    $(t[0]).hidden = t[0] !== tab;
+    if (t[0] === tab) $(t[1]).setAttribute("aria-current", "page"); else $(t[1]).removeAttribute("aria-current");
+  });
 }
 
 function rebuild() { buildStepper(); buildTimeline(); update(); showPage(); }
@@ -2128,8 +2326,8 @@ $("question").addEventListener("keydown", function (e) {
 window.addEventListener("hashchange", function () {
   showPage();
   window.scrollTo(0, 0);
-  var h = $("learn").querySelector("h1");
-  if (h && !$("learn").hidden) h.focus({ preventScroll: true });   // tells screen readers the page changed
+  var h = document.querySelector("#learn:not([hidden]) h1, #course:not([hidden]) h1");
+  if (h) h.focus({ preventScroll: true });   // tells screen readers the page changed
 });
 connectAccount();
 </script>
