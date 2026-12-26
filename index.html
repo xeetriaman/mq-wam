@@ -316,6 +316,46 @@ body.inlesson { overflow: hidden; }
   .cset, .today2 { padding: 20px; }
 }
 
+/* Units page */
+#units { max-width: 1120px; margin: 0 auto; color: var(--ink-2); scroll-margin-top: 200px; }
+:where(#units) p { margin: 0; max-width: 65ch; }
+#units h1:focus { outline: none; }
+#units :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.utitle { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; color: var(--ink); margin-bottom: 6px; }
+#units .shelves { margin-top: 24px; }
+#units .foot { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+.umain { min-width: 0; }
+.umain h2 { font-size: 18px; color: var(--ink); }
+.ufresh { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.ufresh p { margin-top: 4px; }
+.unote { padding: 4px 0 8px; font-size: 14px; }
+.route.weeks .stop { left: 2px; top: 12px; width: 36px; height: 36px; border-width: 3px; border-color: var(--c); color: var(--c); font-weight: 700; font-size: 14px; }
+.route.weeks > li:first-child::before { top: 30px; }
+.route.weeks > li:last-child::before { bottom: calc(100% - 30px); }
+.route.weeks .exam { padding-top: 14px; padding-bottom: 14px; }
+.ulinks { display: grid; gap: 2px; margin-top: 4px; }
+.ulinks a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: #2f4bd8; font-weight: 600; text-decoration: none; }
+.ulinks a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ulinks svg.ic { flex: none; width: 18px; height: 18px; }
+.utasks { list-style: none; margin: 0; padding: 0; }
+.utasks li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); }
+.utasks li:first-child { border-top: 0; }
+.utasks .uw { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.1; color: var(--c); }
+.utasks .meta { margin-top: 6px; font-size: 13px; }
+.uskills h2 { margin-top: 24px; }
+.uskills h2:first-child { margin-top: 8px; }
+.uskills ul { margin: 6px 0 0; padding-left: 20px; }
+.uskills li + li { margin-top: 6px; }
+.uskills p { margin-top: 6px; }
+.umain > .ask { margin-top: 24px; }
+@media (max-width: 860px) {
+  .tabs { margin-left: -6px; margin-right: -6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs a { flex: none; padding: 10px 13px; }
+  .umain .shelves button { padding: 0 13px; }
+  .utasks li { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
+  .utasks .uw { font-size: 24px; }
+}
+
 /* Teacher chat */
 .teacher { width: min(640px, calc(100vw - 32px)); height: min(720px, calc(100dvh - 48px)); max-height: none; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(20, 24, 38, .18); }
 .teacher::backdrop { background: rgba(20, 24, 38, .4); }
@@ -652,6 +692,7 @@ body.inlesson { overflow: hidden; }
 
   <nav class="tabs" aria-label="Pages">
     <a href="#" id="tabMarks">Marks</a>
+    <a href="#units" id="tabUnits">Units</a>
     <a href="#learn" id="tabLearn">Learn</a>
     <a href="#course" id="tabCourse">IBM course</a>
   </nav>
@@ -684,6 +725,8 @@ body.inlesson { overflow: hidden; }
     </form>
     <p class="note">Uses Google Gemini, which can be wrong. Google may read and use what you type, so leave out private details. Check the AI rules before you use it for assessed work.</p>
   </dialog>
+
+  <main id="units" hidden></main>
 
   <main id="learn" hidden></main>
 
@@ -789,6 +832,7 @@ body.inlesson { overflow: hidden; }
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="learn.js"></script>
+<script src="units.js"></script>
 <script>
 // ===== Icons =====
 var ICONS = {
@@ -878,8 +922,8 @@ var UNITS = [
   // ---- Foundation units still to take ----
   { id: "COMP6210", name: "Big Data", cp: 10, zone: "Foundation", home: "S1-2027", offered: ["S1", "S2"], pre: "COMP6200",
     tasks: [
-      { about: "Implement and discuss scalable algorithms, such as Hadoop and MapReduce, for processing big data.", hrs: 30, ai: "Open", name: "Assignment 1", w: 30, t: "data", when: "Mid session" },
-      { about: "In a group, write a project plan, implement big data processing algorithms and present the results.", hrs: 30, ai: "Open", name: "Assignment 2", w: 40, t: "project", when: "Late session", tags: ["Group"] },
+      { about: "Implement and discuss scalable algorithms, such as Hadoop and MapReduce, for processing big data.", hrs: 30, ai: "Open", name: "MapReduce programming assignment", w: 30, t: "data", when: "Mid session" },
+      { about: "In a group, write a project plan, implement big data processing algorithms and present the results.", hrs: 30, ai: "Open", name: "Big data group project", w: 40, t: "project", when: "Late session", tags: ["Group"] },
       { about: "Exam on the theory of big data algorithms and implementation issues.", hrs: 15, ai: "Observed", name: "Final exam", w: 30, t: "exam", when: "Exam period" }] },
   { id: "COMP6770", name: "Management of IT Systems and Projects", cp: 10, zone: "Foundation", home: "S1-2027", offered: ["S1"],
     tasks: [
@@ -898,7 +942,7 @@ var UNITS = [
       { about: "Tackle several statistical challenges with software and data tools, combining analysis, code and communication.", hrs: 40, ai: "Open", name: "Individual project", w: 50, t: "project", when: "Week 13" }] },
 
   // ---- Core units ----
-  { id: "COMP8770", name: "Information Systems Project and Risk Management", cp: 10, zone: "Core", home: "S2-2027", offered: ["S1"],
+  { id: "COMP8770", name: "Information Systems Project and Risk Management", cp: 10, zone: "Core", home: "S2-2027", offered: ["S1", "S2"], pre: "COMP6770",
     tasks: [
       { about: "Plan a project's resources, critical path, schedule and costs, then identify risks and how to reduce them.", hrs: 20, ai: "Open", name: "Modelling task", w: 20, t: "sigma", when: "Week 5" },
       { about: "In a group, present to win a client's approval for an IS project, with recommendations and a risk management plan.", hrs: 40, ai: "Open", name: "Client approval project", w: 40, t: "present", when: "Week 12", tags: ["Group"] },
@@ -922,13 +966,13 @@ var UNITS = [
     tasks: [
       { about: "Analyse sample problem topics, pick suitable data mining techniques and write a report with an exploration plan.", hrs: 23, ai: "Open", name: "Problem analysis", w: 30, t: "report", when: "Week 5" },
       { about: "A report and presentation on one aspect of unstructured data mining used in industry.", hrs: 23, ai: "Open", name: "Report on data mining in industry", w: 30, t: "report", when: "Week 10" },
-      { about: "Review existing work on one of the unit's topics in a written literature review.", hrs: 29, ai: "Open", name: "Literature review", w: 40, t: "book", when: "Week 13" }] },
+      { about: "In a group, review research on one of the unit's topics in a written review with slides and a video.", hrs: 29, ai: "Open", name: "Literature review", w: 40, t: "book", when: "Week 13", tags: ["Group"] }] },
   { id: "STAT8150", name: "Bayesian Data Analysis", cp: 10, zone: "Core", home: "S1-2028", offered: ["S1"], pre: "STAT6191",
     tasks: [
       { about: "Individual report interpreting a Bayesian analysis: priors, posterior inference and interpretation.", hrs: 23, ai: "Open", name: "Written report", w: 20, t: "report", when: "Mid session" },
       { about: "Apply Bayesian methods to real data and deliver a pre-recorded presentation of your findings.", hrs: 30, ai: "Observed", name: "Media presentation", w: 30, t: "present", when: "Late session" },
       { about: "Formal exam covering the unit's learning outcomes.", hrs: 2, ai: "Observed", name: "Final exam", w: 50, t: "exam", when: "Exam period" }] },
-  { id: "COMP8851", name: "Major Project", cp: 20, zone: "Core", home: "S1-2028", offered: ["S1", "S2"], pre: "40 cp of 8000-level COMP units",
+  { id: "COMP8851", name: "Major Project", cp: 20, zone: "Core", home: "S1-2028", offered: ["S1", "S2"], pre: "30 cp of 8000-level COMP units",
     tasks: [
       { about: "Present your proposed project: its purpose, goals and first plan (week 4).", hrs: 10, ai: "Open", name: "Project initiation", w: 20, t: "report", when: "Week 4" },
       { about: "Present the detailed planning and development so far (week 8).", hrs: 10, ai: "Open", name: "Project planning and development", w: 30, t: "project", when: "Week 8" },
@@ -1825,6 +1869,7 @@ function renderRight() {
 // ===== Learn page =====
 // Addresses: #learn (all lines), #learn/STAT6191 (one line), #learn/STAT6191/3 (one lesson), #learn/review.
 var LINE_COLOUR = {
+  COMP6350: "#0b6f9c", STAT6190: "#7b3fc4", COMP6010: "#0a7a5c", COMP6200: "#b8431a",
   ibm: "#1f4e9e", STAT6191: "#3448d6", COMP6179: "#0a7a5c", COMP6210: "#b8431a", COMP6770: "#7b3fc4", COMP8107: "#0b6f9c", COMP8210: "#a83267",
   COMP8240: "#4a6b12", COMP8770: "#5a45b8", COMP8230: "#0a7480", STAT8150: "#9a3d8f", COMP8851: "#2b3a63",
   present: "#b8431a", talks: "#3448d6", marks: "#0a7a5c", talk: "#0b6f9c", jobs: "#7b3fc4", money: "#0a7a5c", work: "#a83267", study: "#b8431a"
@@ -1944,7 +1989,7 @@ function drawLine(page, l) {
   l.topics.forEach(function (x, i) {
     tests(x.week || 0, now < 0 || i <= now);
     rows += '<li class="' + (known(l, i) ? "done" : i === now ? "now" : "") + '"><span class="stop">' + (known(l, i) ? icon("check") : "") + '</span><a href="' + lessonLink(l, i) + '"><div class="info"><h2>' + esc(x.title) + "</h2><p>" + esc(x.know) +
-      '</p><p class="meta">' + (x.week ? "Week " + x.week + ", about " : "About ") + minutes(x) + " min" + (known(l, i) ? ", done" : "") + "</p></div>" + (i === now ? '<span class="open">' + (n ? "Continue" : "Start") + "</span>" : "") + "</a></li>";
+      '</p><p class="meta">' + (x.week > 13 ? "New for 2027, about " : x.week ? "Week " + x.week + ", about " : "About ") + minutes(x) + " min" + (known(l, i) ? ", done" : "") + "</p></div>" + (i === now ? '<span class="open">' + (n ? "Continue" : "Start") + "</span>" : "") + "</a></li>";
   });
   tests(Infinity, now < 0);
   var about = ABOUT[l.id], total = l.topics.reduce(function (sum, x) { return sum + minutes(x); }, 0);
@@ -2131,6 +2176,61 @@ function askTeacher(text) {
     drawChat(err.message);
   });
 }
+// ===== Units page: what Macquarie teaches in each unit =====
+// Addresses: #units (all units), #units/COMP6210 (one unit).
+var unitShelf = null, unitPart = "weeks";
+var UNIT_PARTS = [["weeks", "Topics"], ["tasks", "Assessments"], ["skills", "Skills and tools"]];
+function buildUnits() {
+  var page = $("units"), id = location.hash.split("/")[1], unit = null, at = null;
+  SESSIONS.forEach(function (s) { unitsIn(s.id).forEach(function (u) { if (u.id === id) { unit = u; at = s; } }); });
+  if (unit) drawUnit(page, unit, at); else drawUnits(page);
+}
+function drawUnits(page) {
+  var shelf = SESSIONS.filter(function (s) { return s.id === unitShelf; })[0] || SESSIONS.filter(function (s) { return unitsIn(s.id).some(function (u) { return !unitDone(u); }); })[0] || SESSIONS[0];
+  page.innerHTML = '<h1 class="utitle" tabindex="-1">What each unit teaches</h1><p>Weekly topics, assessments, skills and software, from Macquarie\'s newest published information.</p>' +
+    '<div class="shelves" role="group" aria-label="Choose a session">' + SESSIONS.map(function (s) {
+      return '<button type="button" data-s="' + s.id + '" aria-pressed="' + (s === shelf) + '">' + esc(s.name) + "</button>";
+    }).join("") + '</div><div class="lines">' + unitsIn(shelf.id).map(function (u) {
+      var l = line(u.id, u.name, UNIT_ICON[u.id], [], shelf), weeks = TEACH[u.id].weeks, exam = u.tasks.filter(function (t) { return t.t === "exam"; })[0];
+      return '<a class="line" style="--c:' + l.c + '" href="#units/' + u.id + '"><span class="pic">' + art(l) + '</span><span class="txt"><span><h3>' + esc(u.name) + "</h3>" + u.id + (unitDone(u) ? ", finished" : "") + "</span><span>" +
+        weeks.length + (weeks[0][0] && !TEACH[u.id].note ? " weeks" : " topics") + ", " + u.tasks.length + " assessments" + (exam ? ", exam " + exam.w + "%" : ", no final exam") + "</span></span></a>";
+    }).join("") + '</div><p class="foot">Weekly topics, classes, software and books come from the 2026 unit guides, because the 2027 guides aren\'t published yet. Aims, skills, assessments and entry rules come from the 2027 Handbook. Checked on 26 December 2026.</p>';
+  on(page, ".shelves button", function (b) {
+    var x = page.querySelector(".shelves").scrollLeft;
+    unitShelf = b.dataset.s;
+    drawUnits(page);
+    page.querySelector(".shelves").scrollLeft = x;
+    page.querySelector('.shelves [aria-pressed="true"]').focus({ preventScroll: true });
+  });
+}
+function drawUnit(page, u, s) {
+  var x = TEACH[u.id], l = line(u.id, u.name, UNIT_ICON[u.id], LEARN[u.id] || [], s), open = LEARN[u.id] && !unitDone(u), body;
+  function list(items) { return "<ul>" + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; }
+  if (unitPart === "weeks") {
+    body = (x.note ? '<p class="unote">' + esc(x.note) + "</p>" : "") + '<ol class="route weeks">' + x.weeks.map(function (w) {
+      return '<li><span class="stop">' + (w[0] || "") + '</span><div class="exam"><div class="info"><h2>' + esc(w[1]) + "</h2><p>" + esc(w[2]) + "</p>" +
+        (open && w[3].length ? '<p class="ulinks">' + w[3].map(function (i) { return '<a href="' + lessonLink(l, i) + '">' + icon(known(l, i) ? "check" : "book") + "<span>" + (known(l, i) ? "Learned: " : "Learn: ") + esc(LEARN[u.id][i].title) + "</span></a>"; }).join("") + "</p>" : "") + "</div></div></li>";
+    }).join("") + "</ol>";
+  } else if (unitPart === "tasks") {
+    body = '<ul class="utasks">' + u.tasks.map(function (t, i) {
+      return '<li><b class="uw">' + t.w + "%</b><div><h2>" + esc(t.name) + "</h2><p>" + esc(x.tasks[i]) + '</p><p class="meta">' + esc(t.when) + ", " + (t.t === "exam" ? "supervised" : t.ai === "Observed" ? "supervised or observed, so expect no AI help" : "AI use is open, within the task's rules") + "</p></div></li>";
+    }).join("") + '</ul><p class="unote">' + (unitDone(u) ? "Dates are from 2026." : "Weeks are based on 2026, so check iLearn for your real dates. AI rules are from the 2026 guide and can change.") + " To pass, you need 50 or more in total.</p>";
+  } else {
+    body = '<div class="uskills"><h2>What you should be able to do</h2>' + list(x.can) + "<h2>Software</h2><p>" + esc(x.tools) + "</p><h2>Books</h2>" + (x.books.length > 1 ? list(x.books) : "<p>" + esc(x.books[0]) + "</p>") +
+      "<h2>Classes</h2><p>" + esc(x.classes) + "</p><h2>Entry rule for 2027</h2><p>" + esc(x.rule) + "</p></div>";
+  }
+  page.innerHTML = '<a class="back" href="#units">' + icon("chevron") + 'All units</a><div class="trip" style="--c:' + l.c + '"><div class="panel2"><h1 tabindex="-1">' + esc(u.name) + "</h1><p>" + u.id + ", " + esc(s.name) + ", " + u.cp + " credit points</p><p>" + esc(x.teach) + "</p>" + art(l) +
+    '</div><div class="umain"><div class="ufresh"><h2>What\'s new</h2><p>' + esc(x.fresh) + '</p></div><div class="shelves" role="group" aria-label="Choose what to see">' + UNIT_PARTS.map(function (p) {
+      return '<button type="button" data-p="' + p[0] + '" aria-pressed="' + (p[0] === unitPart) + '">' + p[1] + "</button>";
+    }).join("") + "</div>" + body + (open ? '<a class="ask" href="#learn/' + u.id + '">Start learning this unit</a>' : "") +
+    '<p class="foot">Weekly topics are from the ' + esc(x.guide) + " guide. The line under each topic is a plain summary of what it usually covers, so your lecturer may go further or change the order.</p></div></div>";
+  on(page, "[data-p]", function (b) {
+    unitPart = b.dataset.p;
+    drawUnit(page, u, s);
+    page.querySelector('[data-p="' + unitPart + '"]').focus({ preventScroll: true });
+  });
+}
+
 // ===== Course page: the IBM certificate =====
 var COURSE_NAME = "IBM Data Science Professional Certificate", openCourse = null, dayList = null;
 function isoDay(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -2260,11 +2360,12 @@ function buildCourse() {
 }
 
 function showPage() {
-  var tab = (location.hash.match(/^#(learn|course)(\/|$)/) || [])[1] || "marks";
+  var tab = (location.hash.match(/^#(units|learn|course)(\/|$)/) || [])[1] || "marks";
   if (tab === "learn") buildLearn();   // picks up results and moved units
   else document.body.classList.remove("inlesson");
   if (tab === "course") buildCourse();
-  [["marks", "tabMarks"], ["learn", "tabLearn"], ["course", "tabCourse"]].forEach(function (t) {
+  if (tab === "units") buildUnits();
+  [["marks", "tabMarks"], ["units", "tabUnits"], ["learn", "tabLearn"], ["course", "tabCourse"]].forEach(function (t) {
     $(t[0]).hidden = t[0] !== tab;
     if (t[0] === tab) $(t[1]).setAttribute("aria-current", "page"); else $(t[1]).removeAttribute("aria-current");
   });
@@ -2332,7 +2433,7 @@ $("question").addEventListener("keydown", function (e) {
 window.addEventListener("hashchange", function () {
   showPage();
   window.scrollTo(0, 0);
-  var h = document.querySelector("#learn:not([hidden]) h1, #course:not([hidden]) h1");
+  var h = document.querySelector("#units:not([hidden]) h1, #learn:not([hidden]) h1, #course:not([hidden]) h1");
   if (h) h.focus({ preventScroll: true });   // tells screen readers the page changed
 });
 connectAccount();

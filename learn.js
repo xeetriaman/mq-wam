@@ -1,4 +1,5 @@
 // Lessons for the Learn tab, in the week order of Macquarie's 2026 unit guides.
+// Week 14 means new in the 2027 Handbook, with no week set yet.
 // Text in `backticks` shows as code and **stars** as bold. Ticks are saved by position, so add new lessons at the end of a list and never reorder.
 // What each subject is about, and what you can do after it.
 var ABOUT = {
@@ -552,7 +553,23 @@ var LEARN = {
       answer: "You miss pairs that sit on opposite sides of a cell edge.",
       practice: "Find all pairs of points within distance 1 using 4 machines. Describe the grid, the replication and how you avoid reporting pairs twice.",
       solution: "Use cells at least 1 wide and give each machine a block of cells. Copy each point within distance 1 of a block edge to the neighbouring block. Each machine compares points only within a cell and its neighbours. Report a pair only in the cell that contains the pair's midpoint, so it appears once.",
-      task: "Group ride pickups into map squares." }
+      task: "Group ride pickups into map squares." },
+    { week: 14, title: "Data streams and responsible use", know: "Answer questions about data that never stops, using little memory.",
+      explain: "A stream is data that keeps arriving, such as payments, clicks or sensor readings. You can't store it all or go back over it, so you keep a small summary and accept an approximate answer. Three ideas do most of the work: look only at a recent window, keep a fair sample, or keep a compact sketch. Because streams often track people, you also need clear limits on what you collect and keep.",
+      points: [
+        "**Windows:** a fixed window covers separate blocks of time. A sliding window always covers the latest period.",
+        "**Reservoir sampling:** keep k items so that every item seen so far has the same chance, k/n, of being in the sample.",
+        "**Bloom filter:** a bit array that says \"definitely not seen\" or \"probably seen\". It can give false alarms but never misses.",
+        "**Count-min sketch and HyperLogLog:** estimate how often items appear, and how many different items there are, in little memory.",
+        "**Responsible use:** collect the minimum, protect data while it moves and while it's stored, delete on time, and check who could be harmed."
+      ],
+      example: "A shop wants 100 random sales from a stream of unknown length. Keep the first 100. For sale number 101, keep it with chance 100/101 and swap out a random one. For sale number 5,000, the chance is 100/5,000 = 2%. At any moment, every sale so far is equally likely to be in the sample.",
+      mistake: "Don't average the averages of windows with different numbers of events. Keep the sum and the count for each window, then divide.",
+      ask: "A Bloom filter says an email address has been seen before. Can you be sure?",
+      answer: "No. \"Yes\" means probably, because other addresses may have set the same bits. Only \"no\" is certain.",
+      practice: "A Bloom filter has 10,000 bits, 7 hash functions and 1,000 stored items. Estimate its false positive rate, then say what happens if you store 2,000 items.",
+      solution: "The share of bits set is about 1 − e^(−7 × 1,000/10,000) = 1 − e^(−0.7) = 0.503. A false alarm needs all 7 bits set: 0.503⁷ = 0.008, or about 0.8%. With 2,000 items, the share is 1 − e^(−1.4) = 0.753 and the rate is 0.753⁷ = 0.14, or about 14%. The filter needs more bits as the data grow.",
+      task: "Think of one stream your workplace creates. Write what you'd keep, for how long, and who should see it." }
   ],
   COMP6770: [
     { week: 1, title: "Project management basics", know: "What a project is, its life cycle, and what makes IT projects different.",
